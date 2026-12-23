@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
+
+    <defs>
+        <radialGradient id="glow_lightning" cx="50%" cy="40%">
+            <stop offset="0%" stop-color="#32cd32" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#32cd32" stop-opacity="0"/>
+        </radialGradient>
+    </defs>
+    <!-- 背景 -->
+    <rect width="300" height="400" fill="#080e08"/>
+    <circle cx="150" cy="180" r="140" fill="url(#glow_lightning)"/>
+
+    <!-- 火焰粒子 -->
+    <circle cx="50" cy="300" r="3" fill="#32cd32" opacity="0.15"/><circle cx="250" cy="280" r="4" fill="#32cd32" opacity="0.22999999999999998"/><circle cx="30" cy="200" r="5" fill="#32cd32" opacity="0.31"/><circle cx="270" cy="220" r="3" fill="#32cd32" opacity="0.15"/><circle cx="60" cy="120" r="4" fill="#32cd32" opacity="0.22999999999999998"/><circle cx="240" cy="100" r="5" fill="#32cd32" opacity="0.31"/><circle cx="40" cy="350" r="3" fill="#32cd32" opacity="0.15"/><circle cx="260" cy="360" r="4" fill="#32cd32" opacity="0.22999999999999998"/><circle cx="100" cy="50" r="5" fill="#32cd32" opacity="0.31"/><circle cx="200" cy="40" r="3" fill="#32cd32" opacity="0.15"/>
+
+    <!-- 后发 -->
+    
+        <path d="M 102,143 L 102,133 L 100,112 L 116,99 L 134,94 L 150,85 L 171,83 L 184,99 L 189,117 L 198,133 L 200,154 L 184,167 L 166,172 L 150,181 L 129,183 L 116,167 L 111,149 L 198,143 Z" fill="#4CAF50" stroke="#357A38" stroke-width="1.5"/>
+        <!-- 卷发纹理 -->
+        <circle cx="125" cy="115" r="6" fill="none" stroke="#357A38" stroke-width="0.8" opacity="0.4"/>
+        <circle cx="170" cy="110" r="6" fill="none" stroke="#357A38" stroke-width="0.8" opacity="0.4"/>
+        <circle cx="145" cy="103" r="6" fill="none" stroke="#357A38" stroke-width="0.8" opacity="0.4"/>
+        <circle cx="180" cy="130" r="5" fill="none" stroke="#357A38" stroke-width="0.8" opacity="0.4"/>
+        <circle cx="115" cy="135" r="5" fill="none" stroke="#357A38" stroke-width="0.8" opacity="0.4"/>
+
+    <!-- 身体/服装 -->
+    
+    <!-- 脖子 -->
+    <path d="M 136,209 L 136,229 L 164,229 L 164,209"
+        fill="#F5D5B8" stroke="#222" stroke-width="1.5"/>
+    <!-- 衣服主体 -->
+    <path d="M 136,229
+        L 80,400 L 220,400
+        L 164,229 Z"
+        fill="#ffffff" stroke="#222" stroke-width="1.5"/>
+        <!-- 奶牛斑点 -->
+        <ellipse cx="120" cy="269" rx="12" ry="8" fill="#222" opacity="0.7"/>
+        <ellipse cx="175" cy="289" rx="10" ry="7" fill="#222" opacity="0.7"/>
+        <ellipse cx="135" cy="319" rx="14" ry="9" fill="#222" opacity="0.7"/>
+        <ellipse cx="185" cy="339" rx="11" ry="8" fill="#222" opacity="0.7"/>
+        <ellipse cx="110" cy="349" rx="10" ry="7" fill="#222" opacity="0.7"/>
+        <!-- 连体衣纽扣 -->
+        <circle cx="150" cy="254" r="2" fill="#4CAF50" stroke="#222" stroke-width="0.8"/>
+        <circle cx="150" cy="279" r="2" fill="#4CAF50" stroke="#222" stroke-width="0.8"/>
+        <circle cx="150" cy="304" r="2" fill="#4CAF50" stroke="#222" stroke-width="0.8"/>
+
+    <!-- 脖子已在body中 -->
+
+    <!-- 脸 -->
+    <ellipse cx="150" cy="165" rx="38" ry="47" fill="#F5D5B8" stroke="#222" stroke-width="1.5"/>
+    <!-- 脸部阴影 -->
+    <path d="M 173,138 Q 188,165 180,207" fill="none" stroke="#E0BC9E" stroke-width="3" opacity="0.3"/>
+    <!-- 鼻子 -->
+    <path d="M 150,162 L 148,171 L 152,171" fill="none" stroke="#222" stroke-width="0.8" opacity="0.5"/>
+
+    <!-- 眉毛 -->
+    
+        <path d="M 127,145 Q 136,142 143,146" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M 157,146 Q 164,142 173,145" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- 眼睛 -->
+    
+        <!-- 左泪眼 -->
+        <ellipse cx="136" cy="160" rx="9" ry="8" fill="#fff" stroke="#222" stroke-width="1.5"/>
+        <circle cx="136" cy="161" r="5" fill="#4CAF50" opacity="0.8"/>
+        <circle cx="136" cy="161" r="2.5" fill="#222"/>
+        <!-- 泪滴 -->
+        <path d="M 134,166 Q 132,172 135,174 Q 138,172 136,166 Z"
+            fill="#88ccff" stroke="#222" stroke-width="0.8"/>
+        <!-- 右泪眼 -->
+        <ellipse cx="164" cy="160" rx="9" ry="8" fill="#fff" stroke="#222" stroke-width="1.5"/>
+        <circle cx="164" cy="161" r="5" fill="#4CAF50" opacity="0.8"/>
+        <circle cx="164" cy="161" r="2.5" fill="#222"/>
+        <path d="M 166,166 Q 168,172 165,174 Q 162,172 164,166 Z"
+            fill="#88ccff" stroke="#222" stroke-width="0.8"/>
+
+    <!-- 嘴巴 -->
+    <path d="M 144,189 Q 150,195 156,189" fill="#442222" stroke="#222" stroke-width="1.5"/><path d="M 144,189 L 156,189" fill="none" stroke="#222" stroke-width="1.5"/>
+
+    <!-- 额头火焰 -->
+    
+
+    <!-- 武器 -->
+    
+        <!-- 左牛角 -->
+        <path d="M 120,113 Q 112,103 115,93 Q 120,100 122,108 Z"
+            fill="#E8D4A0" stroke="#222" stroke-width="1"/>
+        <!-- 右牛角 -->
+        <path d="M 180,113 Q 188,103 185,93 Q 180,100 178,108 Z"
+            fill="#E8D4A0" stroke="#222" stroke-width="1"/>
+        <!-- 牛鼻 -->
+        <ellipse cx="150" cy="116" rx="8" ry="5" fill="#FFB6C1" stroke="#222" stroke-width="1" opacity="0.7"/>
+        <circle cx="147" cy="116" r="1" fill="#222"/>
+        <circle cx="153" cy="116" r="1" fill="#222"/>
+
+    <!-- 边框 -->
+    <rect x="1" y="1" width="298" height="398" fill="none" stroke="#32cd32" stroke-width="1.5" rx="8" opacity="0.5"/>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
+
+    <!-- 背景 -->
+    <rect width="300" height="400" fill="#fafafa"/>
+    
+
+    <!-- 火焰粒子 -->
+    <circle cx="50" cy="300" r="3" fill="none" stroke="#ccc" stroke-width="0.5" opacity="0.4"/><circle cx="250" cy="280" r="4" fill="none" stroke="#ccc" stroke-width="0.5" opacity="0.4"/><circle cx="30" cy="200" r="5" fill="none" stroke="#ccc" stroke-width="0.5" opacity="0.4"/><circle cx="270" cy="220" r="3" fill="none" stroke="#ccc" stroke-width="0.5" opacity="0.4"/><circle cx="60" cy="120" r="4" fill="none" stroke="#ccc" stroke-width="0.5" opacity="0.4"/><circle cx="240" cy="100" r="5" fill="none" stroke="#ccc" stroke-width="0.5" opacity="0.4"/><circle cx="40" cy="350" r="3" fill="none" stroke="#ccc" stroke-width="0.5" opacity="0.4"/><circle cx="260" cy="360" r="4" fill="none" stroke="#ccc" stroke-width="0.5" opacity="0.4"/><circle cx="100" cy="50" r="5" fill="none" stroke="#ccc" stroke-width="0.5" opacity="0.4"/><circle cx="200" cy="40" r="3" fill="none" stroke="#ccc" stroke-width="0.5" opacity="0.4"/>
+
+    <!-- 后发 -->
+    
+        <!-- 后发 -->
+        <path d="M 110,232
+            L 108,140 Q 120,117 150,115
+            Q 185,117 192,140
+            L 190,232 Z"
+            fill="none" stroke="#222" stroke-width="2"/>
+        <!-- 前发偏分 -->
+        <path d="M 115,140
+            Q 120,120 155,117
+            Q 185,120 185,123
+            L 180,138 L 165,153
+            Q 140,148 115,140 Z"
+            fill="none" stroke="#222" stroke-width="2"/>
+
+    <!-- 身体/服装 -->
+    
+    <!-- 脖子 -->
+    <path d="M 136,209 L 136,229 L 164,229 L 164,209"
+        fill="none" stroke="#222" stroke-width="2"/>
+    <!-- 衣服主体 -->
+    <path d="M 136,229
+        L 80,400 L 220,400
+        L 164,229 Z"
+        fill="none" stroke="#222" stroke-width="2"/>
+        <!-- 立领 -->
+        <path d="M 134,224 L 134,239 L 166,239 L 166,224"
+            fill="none" stroke="#222" stroke-width="2"/>
+        <!-- 金扣 -->
+        <circle cx="142" cy="254" r="2.5" fill="none" stroke="#222" stroke-width="0.8"/>
+        <circle cx="158" cy="254" r="2.5" fill="none" stroke="#222" stroke-width="0.8"/>
+        <!-- 红色风纪臂章 -->
+        <rect x="95" y="259" width="20" height="10" fill="none" stroke="#222" stroke-width="0.8" transform="rotate(-15 95 259)"/>
+
+    <!-- 脖子已在body中 -->
+
+    <!-- 脸 -->
+    <ellipse cx="150" cy="165" rx="38" ry="47" fill="none" stroke="#222" stroke-width="2"/>
+    <!-- 脸部阴影 -->
+    
+    <!-- 鼻子 -->
+    <path d="M 150,162 L 148,171 L 152,171" fill="none" stroke="#222" stroke-width="0.8" opacity="0.5"/>
+
+    <!-- 眉毛 -->
+    
+        <path d="M 127,147 L 143,146" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+        <path d="M 157,146 L 173,147" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- 眼睛 -->
+    
+        <!-- 左眼 -->
+        <path d="M 128,160 Q 136,154 144,160 Q 136,163.6 128,160 Z"
+            fill="#fff" stroke="#222" stroke-width="2"/>
+        <circle cx="136" cy="160" r="4" fill="none"/>
+        <circle cx="136" cy="160" r="2" fill="#222"/>
+        <circle cx="135" cy="159" r="1" fill="#fff"/>
+        <!-- 右眼 -->
+        <path d="M 156,160 Q 164,154 172,160 Q 164,163.6 156,160 Z"
+            fill="#fff" stroke="#222" stroke-width="2"/>
+        <circle cx="164" cy="160" r="4" fill="none"/>
+        <circle cx="164" cy="160" r="2" fill="#222"/>
+        <circle cx="163" cy="159" r="1" fill="#fff"/>
+
+    <!-- 嘴巴 -->
+    <path d="M 143,187 L 157,187" fill="none" stroke="#222" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- 额头火焰 -->
+    
+
+    <!-- 武器 -->
+    
+        <g transform="translate(98,310) rotate(-20)">
+            <rect x="-4" y="-25" width="8" height="50" rx="2" fill="none" stroke="#222" stroke-width="1"/>
+            <rect x="-4" y="-25" width="20" height="8" rx="2" fill="none" stroke="#222" stroke-width="1"/>
+        </g>
+        <g transform="translate(202,310) rotate(20)">
+            <rect x="-4" y="-25" width="8" height="50" rx="2" fill="none" stroke="#222" stroke-width="1"/>
+            <rect x="-16" y="-25" width="20" height="8" rx="2" fill="none" stroke="#222" stroke-width="1"/>
+        </g>
+
+    <!-- 边框 -->
+    <rect x="1" y="1" width="298" height="398" fill="none" stroke="#ccc" stroke-width="1.5" rx="8" opacity="0.5"/>
+</svg>

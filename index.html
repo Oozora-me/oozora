@@ -399,6 +399,78 @@
         overflow-wrap: anywhere;
       }
 
+      /* 兴趣：家庭教师 · 死气之炎 */
+      .flame-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+        gap: 22px 26px;
+        align-items: center;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--surface);
+        box-shadow: var(--shadow-card);
+      }
+      .flame-copy p {
+        margin: 0 0 12px;
+        font-size: 14px;
+        line-height: 1.9;
+        color: var(--ink-2);
+      }
+      .flame-copy p:last-of-type {
+        margin-bottom: 18px;
+      }
+      .flame-grid {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+        gap: 8px;
+      }
+      .flame-grid li {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        padding: 10px 11px 10px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: color-mix(in srgb, var(--surface) 82%, var(--bg));
+        color: var(--ink-2);
+        line-height: 1.4;
+      }
+      .flame-grid .dot {
+        width: 12px;
+        height: 12px;
+        margin-bottom: 6px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #fff8, transparent 55%), var(--fc);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--fc) 18%, transparent);
+      }
+      .flame-grid strong {
+        font-family: var(--font-serif);
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--ink);
+        letter-spacing: 0.02em;
+      }
+      .flame-grid .who {
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+      .flame-grid .traits {
+        font-style: normal;
+        font-size: 11px;
+        color: color-mix(in srgb, var(--ink-2) 78%, var(--muted));
+      }
+      @media (max-width: 720px) {
+        .flame-panel {
+          grid-template-columns: 1fr;
+          padding: 20px 18px;
+        }
+      }
+
       footer {
         margin-top: 32px;
         border-top: 1px solid var(--line);
@@ -443,6 +515,7 @@
           </span>
         </a>
         <div class="spacer"></div>
+        <a class="nav-link hide-sm" href="#flame">家庭教师</a>
         <a class="nav-link hide-sm" href="./md/index.html">桥牌笔记</a>
         <a class="nav-link hide-sm" href="https://bridge.oozora.top/" target="_blank" rel="noreferrer">BridgeDeck ↗</a>
         <a class="icon-btn" href="https://github.com/Oozora-me" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
@@ -538,6 +611,32 @@
           <p>
             这个站点没有广告，也不追踪访客。内容大多是写给自己看的，如果恰好对你有用，那就更好了。
           </p>
+        </div>
+      </section>
+
+      <section class="block" id="flame">
+        <div class="sec-head">
+          <h2>兴趣 · 家庭教师</h2>
+          <span>Katekyo Hitman Reborn!</span>
+        </div>
+        <div class="flame-panel">
+          <div class="flame-copy">
+            <p>
+              除了写代码和打桥牌，我也很喜欢《家庭教师 HITMAN REBORN!》。七种死气之炎——大空、岚、雨、晴、雷、云、雾——
+              各有各的颜色与性子，也曾经是这个站点最早的样子。
+            </p>
+            <p>现在把它们收进了一个可以转动的色环里，点进去慢慢看。</p>
+            <a class="btn is-primary" href="./flame/index.html">用色环打开 · 死气之炎 <span aria-hidden="true">→</span></a>
+          </div>
+          <ul class="flame-grid" aria-label="七种死气之炎">
+            <li style="--fc: #ff8c00"><span class="dot" aria-hidden="true"></span><strong>大空</strong><span class="who">沢田纲吉</span><em class="traits">调和 · 包容</em></li>
+            <li style="--fc: #e63946"><span class="dot" aria-hidden="true"></span><strong>岚</strong><span class="who">狱寺隼人</span><em class="traits">分解 · 破坏</em></li>
+            <li style="--fc: #4169e1"><span class="dot" aria-hidden="true"></span><strong>雨</strong><span class="who">山本武</span><em class="traits">镇定 · 洗涤</em></li>
+            <li style="--fc: #ffd700"><span class="dot" aria-hidden="true"></span><strong>晴</strong><span class="who">笹川了平</span><em class="traits">活跃 · 治愈</em></li>
+            <li style="--fc: #32cd32"><span class="dot" aria-hidden="true"></span><strong>雷</strong><span class="who">蓝波</span><em class="traits">钢铁 · 防御</em></li>
+            <li style="--fc: #9370db"><span class="dot" aria-hidden="true"></span><strong>云</strong><span class="who">云雀恭弥</span><em class="traits">独立 · 自主</em></li>
+            <li style="--fc: #6a5acd"><span class="dot" aria-hidden="true"></span><strong>雾</strong><span class="who">六道骸</span><em class="traits">虚实 · 幻术</em></li>
+          </ul>
         </div>
       </section>
 

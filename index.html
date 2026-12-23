@@ -1,524 +1,595 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oozora - 家庭教师</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oozora · 个人主页</title>
+    <meta name="description" content="Oozora 的个人主页：做一点有用的工具，记一点桥牌的笔记。" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem('oz-theme');
+          var d = s === 'dark' || (!s && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = d ? 'dark' : 'light';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
     <style>
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+      :root {
+        --bg: #f2ede2;
+        --surface: #fcf9f2;
+        --surface-2: #f6f1e6;
+        --ink: #16201b;
+        --ink-2: #3b4740;
+        --muted: #6f6a5d;
+        --line: #ddd4c2;
+        --line-strong: #c8bda6;
+        --primary: #0e4d3a;
+        --primary-soft: #dde9e1;
+        --primary-ink: #f7f2e6;
+        --gold: #9d6f22;
+        --gold-soft: #f1e5cb;
+        --shadow-card: 0 1px 2px rgba(43, 33, 12, 0.05), 0 18px 40px -24px rgba(43, 33, 12, 0.3);
+        --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+          'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif;
+        --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, 'Noto Serif SC', 'Songti SC',
+          'STSong', SimSun, Georgia, serif;
+        --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+      }
+      [data-theme='dark'] {
+        --bg: #0b1210;
+        --surface: #121b17;
+        --surface-2: #17231d;
+        --ink: #f1ede1;
+        --ink-2: #cfcbbf;
+        --muted: #94a096;
+        --line: #26352d;
+        --line-strong: #38493f;
+        --primary: #5fc296;
+        --primary-soft: #142a20;
+        --primary-ink: #052017;
+        --gold: #d8b263;
+        --gold-soft: #2b2416;
+        --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 22px 44px -24px rgba(0, 0, 0, 0.7);
+      }
 
-        :root {
-            --sky-flame: #ff8c00;
-            --sky-glow: rgba(255, 140, 0, 0.4);
-            --storm-flame: #00bfff;
-            --rain-flame: #4169e1;
-            --sun-flame: #ffd700;
-            --lightning-flame: #32cd32;
-            --cloud-flame: #c0c0c0;
-            --mist-flame: #9370db;
-            --bg-dark: #0a0a14;
-            --bg-card: rgba(255, 140, 0, 0.06);
-            --border: rgba(255, 140, 0, 0.15);
-            --text: #e8e0d4;
-            --text-dim: rgba(232, 224, 212, 0.55);
-        }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 15px;
+        line-height: 1.8;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: var(--primary);
+        text-decoration: none;
+      }
+      .container {
+        width: 100%;
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
 
-        html { scroll-behavior: smooth; }
+      /* 顶栏 */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        background: color-mix(in srgb, var(--bg) 86%, transparent);
+        backdrop-filter: blur(14px);
+      }
+      .topbar .container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+      }
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        flex: none;
+        border-radius: 9px;
+        background: linear-gradient(145deg, #1a6a50, #0a3527);
+        border: 1px solid rgba(230, 194, 122, 0.5);
+        display: grid;
+        place-items: center;
+        color: #f7f1e2;
+      }
+      .brand-name {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+      .brand-name strong {
+        font-family: var(--font-serif);
+        font-size: 17px;
+        letter-spacing: -0.01em;
+      }
+      .brand-name span {
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .spacer {
+        flex: 1;
+      }
+      .nav-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink-2);
+        font-size: 12.5px;
+        font-weight: 500;
+        transition: all 0.18s ease;
+      }
+      .nav-link:hover {
+        border-color: var(--gold);
+        color: var(--ink);
+      }
+      .icon-btn {
+        display: inline-grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink-2);
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+      .icon-btn:hover {
+        color: var(--ink);
+        border-color: var(--line-strong);
+      }
+      .hide-sm {
+        display: inline-flex;
+      }
+      @media (max-width: 680px) {
+        .hide-sm {
+          display: none;
+        }
+      }
 
-        body {
-            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-            color: var(--text);
-            background: var(--bg-dark);
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
+      /* Hero */
+      .hero {
+        padding: 84px 0 56px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .eyebrow::before {
+        content: '';
+        width: 22px;
+        height: 1px;
+        background: var(--gold);
+        opacity: 0.7;
+      }
+      .hero h1 {
+        margin: 20px 0 0;
+        font-family: var(--font-serif);
+        font-size: clamp(44px, 8vw, 68px);
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+      .hero .lead {
+        margin: 24px 0 0;
+        max-width: 600px;
+        font-family: var(--font-serif);
+        font-size: clamp(20px, 3vw, 26px);
+        line-height: 1.55;
+        color: var(--ink);
+      }
+      .hero .intro {
+        margin: 16px 0 0;
+        max-width: 600px;
+        font-size: 14.5px;
+        line-height: 1.9;
+        color: var(--muted);
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 30px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 9px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink-2);
+        font-size: 13.5px;
+        font-weight: 500;
+        transition: all 0.18s ease;
+      }
+      .btn:hover {
+        border-color: var(--gold);
+        color: var(--ink);
+        transform: translateY(-1px);
+      }
+      .btn.is-primary {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: var(--primary-ink);
+      }
+      .btn.is-primary:hover {
+        filter: brightness(1.06);
+        color: var(--primary-ink);
+      }
 
-        /* ===== 背景死气之炎粒子 ===== */
-        .flame-particles {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-        .flame {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(1px);
-            opacity: 0;
-            animation: rise linear infinite;
-        }
-        @keyframes rise {
-            0%   { transform: translateY(0) scale(1); opacity: 0; }
-            10%  { opacity: 0.8; }
-            90%  { opacity: 0.3; }
-            100% { transform: translateY(-100vh) scale(0.3); opacity: 0; }
-        }
+      /* 区块 */
+      section.block {
+        padding: 40px 0;
+      }
+      section.block + section.block {
+        border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+      }
+      .sec-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+      .sec-head h2 {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .sec-head span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .prose p {
+        margin: 0 0 14px;
+        max-width: 680px;
+        color: var(--ink-2);
+        font-size: 14.5px;
+        line-height: 1.9;
+      }
+      .prose p:last-child {
+        margin-bottom: 0;
+      }
 
-        /* ===== 导航 ===== */
-        nav {
-            position: fixed; top: 0; left: 0; width: 100%;
-            padding: 1rem 2rem;
-            display: flex; justify-content: space-between; align-items: center;
-            z-index: 100;
-            background: rgba(10, 10, 20, 0.6);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border);
-        }
-        .logo {
-            font-size: 1.3rem; font-weight: 700;
-            color: var(--sky-flame);
-            letter-spacing: 3px;
-        }
-        .logo small {
-            font-size: 0.65rem; font-weight: 400;
-            color: var(--text-dim);
-            letter-spacing: 1px;
-            display: block;
-        }
-        .nav-links { display: flex; list-style: none; gap: 1.8rem; }
-        .nav-links a {
-            color: var(--text-dim); text-decoration: none;
-            font-size: 0.85rem; letter-spacing: 1px;
-            transition: color 0.3s;
-        }
-        .nav-links a:hover { color: var(--sky-flame); }
+      /* 项目卡片 */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+        color: inherit;
+        box-shadow: var(--shadow-card);
+        transition: transform 0.18s ease, border-color 0.18s ease;
+      }
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: color-mix(in srgb, var(--gold) 55%, var(--line));
+      }
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .card-icon {
+        display: inline-grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: var(--primary-soft);
+        color: var(--primary);
+      }
+      .card-tag {
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .card h3 {
+        margin: 14px 0 6px;
+        font-family: var(--font-serif);
+        font-size: 19px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .card p {
+        margin: 0;
+        flex: 1;
+        font-size: 13px;
+        line-height: 1.75;
+        color: var(--muted);
+      }
+      .card .go {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 14px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--primary);
+      }
 
-        .menu-btn {
-            display: none; background: none; border: none;
-            cursor: pointer; padding: 4px;
-        }
-        .menu-btn span {
-            display: block; width: 22px; height: 2px;
-            background: var(--text); margin: 5px 0;
-            transition: 0.3s;
-        }
+      /* 联系列表 */
+      .links {
+        display: grid;
+        gap: 10px;
+        max-width: 520px;
+      }
+      .link-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        color: var(--ink-2);
+        font-size: 13.5px;
+        transition: border-color 0.18s ease;
+      }
+      .link-row:hover {
+        border-color: var(--gold);
+        color: var(--ink);
+      }
+      .link-row svg {
+        flex: none;
+        color: var(--muted);
+      }
+      .link-row strong {
+        font-weight: 600;
+        color: var(--ink);
+        min-width: 56px;
+      }
+      .link-row .value {
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
 
-        /* ===== 通用区块 ===== */
-        section {
-            position: relative; z-index: 1;
-            padding: 5rem 2rem;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .wrap { max-width: 800px; width: 100%; }
-
-        /* ===== Hero ===== */
-        #hero {
-            min-height: 100vh;
-            flex-direction: column; text-align: center;
-            background:
-                radial-gradient(ellipse 600px 400px at 50% 60%, var(--sky-glow), transparent),
-                linear-gradient(180deg, #0a0a14 0%, #1a0e08 100%);
-        }
-        .hero-badge {
-            display: inline-block;
-            padding: 0.3rem 1.2rem;
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            font-size: 0.75rem;
-            color: var(--sky-flame);
-            letter-spacing: 3px;
-            margin-bottom: 1.5rem;
-            animation: fadeUp 0.8s ease-out;
-        }
-        .hero-name {
-            font-size: clamp(2.8rem, 7vw, 5rem);
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 0.8rem;
-            animation: fadeUp 0.8s ease-out 0.15s both;
-            color: var(--text);
-        }
-        .hero-name em {
-            font-style: normal;
-            color: var(--sky-flame);
-            text-shadow: 0 0 40px var(--sky-glow);
-        }
-        .hero-quote {
-            font-size: 1.05rem;
-            color: var(--text-dim);
-            max-width: 500px;
-            margin: 0 auto 2rem;
-            animation: fadeUp 0.8s ease-out 0.3s both;
-            font-style: italic;
-        }
-        .hero-quote::before { content: '"'; color: var(--sky-flame); font-size: 1.5rem; }
-        .hero-quote::after  { content: '"'; color: var(--sky-flame); font-size: 1.5rem; }
-        .hero-cta {
-            display: inline-block;
-            padding: 0.7rem 2.2rem;
-            border: 1px solid var(--sky-flame);
-            border-radius: 4px;
-            color: var(--sky-flame);
-            text-decoration: none;
-            font-size: 0.85rem;
-            letter-spacing: 2px;
-            transition: all 0.3s;
-            animation: fadeUp 0.8s ease-out 0.45s both;
-        }
-        .hero-cta:hover {
-            background: var(--sky-flame);
-            color: var(--bg-dark);
-            box-shadow: 0 0 25px var(--sky-glow);
-        }
-        .scroll-hint {
-            position: absolute; bottom: 2rem; left: 50%;
-            transform: translateX(-50%);
-            color: var(--text-dim); font-size: 0.7rem;
-            letter-spacing: 2px;
-            animation: float 2s ease-in-out infinite;
-        }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(25px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes float {
-            0%, 100% { transform: translateX(-50%) translateY(0); }
-            50%      { transform: translateX(-50%) translateY(-8px); }
-        }
-
-        /* ===== 彭格列戒指分隔线 ===== */
-        .ring-divider {
-            display: flex; align-items: center; justify-content: center;
-            gap: 1rem; padding: 3rem 0;
-        }
-        .ring-divider::before, .ring-divider::after {
-            content: ''; flex: 1; height: 1px;
-            background: linear-gradient(90deg, transparent, var(--border), transparent);
-        }
-        .ring {
-            width: 28px; height: 28px;
-            border: 2px solid var(--sky-flame);
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.7rem;
-            color: var(--sky-flame);
-            box-shadow: 0 0 15px var(--sky-glow);
-        }
-
-        /* ===== 关于 ===== */
-        #about { background: linear-gradient(180deg, #1a0e08 0%, var(--bg-dark) 100%); }
-        .about-title {
-            font-size: 1.6rem; font-weight: 300;
-            text-align: center; margin-bottom: 2.5rem;
-            letter-spacing: 4px;
-        }
-        .about-title span { color: var(--sky-flame); font-weight: 600; }
-        .about-body {
-            display: grid; grid-template-columns: 1fr 1fr;
-            gap: 3rem; align-items: center;
-        }
-        .about-icon {
-            width: 180px; height: 180px;
-            margin: 0 auto;
-            border-radius: 50%;
-            background: linear-gradient(135deg, rgba(255,140,0,0.15), rgba(255,140,0,0.05));
-            border: 1px solid var(--border);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 4rem;
-            position: relative;
-        }
-        .about-icon::after {
-            content: '';
-            position: absolute; inset: -4px;
-            border-radius: 50%;
-            border: 1px solid transparent;
-            border-top-color: var(--sky-flame);
-            animation: spin 4s linear infinite;
-        }
-        @keyframes spin { to { transform: rotate(360deg); } }
-        .about-text p {
-            color: var(--text-dim);
-            margin-bottom: 1rem;
-            font-size: 0.95rem;
-        }
-        .about-text p strong { color: var(--text); }
-
-        /* ===== 死气之炎 · 属性 ===== */
-        #flames { background: var(--bg-dark); }
-        .flames-title {
-            font-size: 1.6rem; font-weight: 300;
-            text-align: center; margin-bottom: 0.5rem;
-            letter-spacing: 4px;
-        }
-        .flames-title span { color: var(--sky-flame); font-weight: 600; }
-        .flames-sub {
-            text-align: center; color: var(--text-dim);
-            font-size: 0.85rem; margin-bottom: 2.5rem;
-        }
-        .flames-sub a {
-            color: var(--sky-flame);
-            text-decoration: none;
-            letter-spacing: 1px;
-            transition: opacity 0.3s;
-        }
-        .flames-sub a:hover { opacity: 0.7; }
-        .flames-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.2rem;
-        }
-        .flame-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-            text-align: center;
-            transition: all 0.3s;
-        }
-        .flame-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--fc);
-            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
-        }
-        .flame-dot {
-            width: 36px; height: 36px;
-            border-radius: 50%;
-            margin: 0 auto 0.8rem;
-            box-shadow: 0 0 20px var(--fc);
-        }
-        .flame-card h3 {
-            font-size: 0.95rem; margin-bottom: 0.3rem;
-            color: var(--fc);
-        }
-        .flame-card p {
-            font-size: 0.8rem; color: var(--text-dim);
-        }
-
-        /* ===== 联系 ===== */
-        #contact {
-            background: linear-gradient(180deg, var(--bg-dark) 0%, #1a0e08 100%);
-            flex-direction: column; text-align: center;
-        }
-        .contact-title {
-            font-size: 1.6rem; font-weight: 300;
-            letter-spacing: 4px; margin-bottom: 0.5rem;
-        }
-        .contact-title span { color: var(--sky-flame); font-weight: 600; }
-        .contact-sub {
-            color: var(--text-dim); font-size: 0.9rem;
-            margin-bottom: 2rem; font-style: italic;
-        }
-        .contact-links {
-            display: flex; gap: 1rem;
-            justify-content: center; flex-wrap: wrap;
-        }
-        .contact-link {
-            display: flex; align-items: center; gap: 0.5rem;
-            padding: 0.6rem 1.5rem;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            color: var(--text-dim);
-            text-decoration: none;
-            font-size: 0.85rem;
-            transition: all 0.3s;
-        }
-        .contact-link:hover {
-            border-color: var(--sky-flame);
-            color: var(--sky-flame);
-            transform: translateY(-2px);
-        }
-
-        /* ===== Footer ===== */
-        footer {
-            position: relative; z-index: 1;
-            text-align: center; padding: 1.5rem;
-            font-size: 0.75rem; color: var(--text-dim);
-            letter-spacing: 1px;
-            border-top: 1px solid var(--border);
-        }
-        footer span { color: var(--sky-flame); }
-
-        /* ===== 滚动动画 ===== */
-        .reveal {
-            opacity: 0; transform: translateY(30px);
-            transition: opacity 0.6s, transform 0.6s;
-        }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-
-        /* ===== 响应式 ===== */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                position: fixed; inset: 0;
-                background: rgba(10,10,20,0.95);
-                flex-direction: column;
-                justify-content: center; align-items: center;
-                gap: 2rem; z-index: 99;
-            }
-            .nav-links.open { display: flex; }
-            .nav-links.open a { font-size: 1.2rem; }
-            .menu-btn { display: block; z-index: 101; }
-            .about-body { grid-template-columns: 1fr; text-align: center; }
-            .about-icon { width: 140px; height: 140px; font-size: 3rem; }
-        }
+      footer {
+        margin-top: 32px;
+        border-top: 1px solid var(--line);
+        background: color-mix(in srgb, var(--surface) 55%, transparent);
+      }
+      footer .container {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 22px;
+        padding-bottom: 26px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      footer a {
+        color: var(--muted);
+      }
+      footer a:hover {
+        color: var(--primary);
+      }
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3c-2.5 3-6 4.1-6 8.1 0 2.4 1.8 3.9 3.8 3.9.9 0 1.7-.4 2.2-1.2-.3 1.9-1.3 3.3-2.6 4.7h5.2c-1.3-1.4-2.3-2.8-2.6-4.7.5.8 1.3 1.2 2.2 1.2 2 0 3.8-1.5 3.8-3.9 0-4-3.5-5.1-6-8.1Z" />
+            </svg>
+          </span>
+          <span class="brand-name">
+            <strong>Oozora</strong>
+            <span>Personal Site</span>
+          </span>
+        </a>
+        <div class="spacer"></div>
+        <a class="nav-link hide-sm" href="./md/index.html">桥牌笔记</a>
+        <a class="nav-link hide-sm" href="https://bridge.oozora.top/" target="_blank" rel="noreferrer">BridgeDeck ↗</a>
+        <a class="icon-btn" href="https://github.com/Oozora-me" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+          </svg>
+        </a>
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="切换深浅色主题" title="切换深浅色主题">◐</button>
+      </div>
+    </header>
 
-    <!-- 死气之炎粒子背景 -->
-    <div class="flame-particles" id="particles"></div>
-
-    <!-- 导航 -->
-    <nav>
-        <div class="logo">
-            OOZORA
-            <small>VONGOLA X</small>
+    <main class="container">
+      <section class="hero">
+        <div class="eyebrow">Oozora · 个人主页</div>
+        <h1>Oozora</h1>
+        <p class="lead">做一点有用的工具，记一点桥牌的笔记。</p>
+        <p class="intro">
+          你好，我是 Oozora。平时写代码，也打桥牌——喜欢把复杂的东西拆开、弄明白，再想办法讲清楚。
+          这里放着我做的小工具、学习笔记，以及一些正在折腾的想法。
+        </p>
+        <div class="hero-actions">
+          <a class="btn is-primary" href="https://bridge.oozora.top/" target="_blank" rel="noreferrer">
+            BridgeDeck 牌谱工作台
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9" />
+            </svg>
+          </a>
+          <a class="btn" href="./md/index.html">读桥牌笔记</a>
         </div>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#hero" onclick="closeNav()">首页</a></li>
-            <li><a href="#about" onclick="closeNav()">关于</a></li>
-            <li><a href="#flames" onclick="closeNav()">属性</a></li>
-            <li><a href="./md/index.html" onclick="closeNav()">文档</a></li>
-            <li><a href="#contact" onclick="closeNav()">联系</a></li>
-        </ul>
-        <button class="menu-btn" onclick="toggleNav()">
-            <span></span><span></span><span></span>
-        </button>
-    </nav>
+      </section>
 
-    <!-- Hero -->
-    <section id="hero">
-        <div class="hero-badge">FAMILY · OOZORA</div>
-        <h1 class="hero-name">Oo<em>zora</em></h1>
-        <p class="hero-quote">我要守护所有人的未来，这就是大空的意志</p>
-        <a href="#about" class="hero-cta">了解更多 →</a>
-        <div class="scroll-hint">SCROLL ↓</div>
-    </section>
-
-    <!-- 关于 -->
-    <section id="about">
-        <div class="wrap">
-            <h2 class="about-title reveal">关于 <span>我</span></h2>
-            <div class="about-body">
-                <div class="reveal">
-                    <div class="about-icon">🔥</div>
-                </div>
-                <div class="about-text reveal">
-                    <p>
-                        你好，我是 <strong>Oozora</strong>。
-                        就像沢田纲吉从一个废柴成长为彭格列十代首领一样，
-                        我也在不断突破自己的极限。
-                    </p>
-                    <p>
-                        大空属性——<strong>调和、包容、指引</strong>。
-                        我相信好的代码就像大空之炎，能够统合一切力量，
-                        将不同的技术融汇为出色的产品。
-                    </p>
-                    <p style="font-size:0.8rem; color: var(--sky-flame); margin-top: 1rem;">
-                        「不会让你死的，我以彭格列十代首领之名起誓！」
-                    </p>
-                </div>
+      <section class="block" id="work">
+        <div class="sec-head">
+          <h2>在做的事</h2>
+          <span>Projects &amp; Notes</span>
+        </div>
+        <div class="cards">
+          <a class="card" href="https://bridge.oozora.top/" target="_blank" rel="noreferrer">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3c-2.5 3-6 4.1-6 8.1 0 2.4 1.8 3.9 3.8 3.9.9 0 1.7-.4 2.2-1.2-.3 1.9-1.3 3.3-2.6 4.7h5.2c-1.3-1.4-2.3-2.8-2.6-4.7.5.8 1.3 1.2 2.2 1.2 2 0 3.8-1.5 3.8-3.9 0-4-3.5-5.1-6-8.1Z" />
+                </svg>
+              </span>
+              <span class="card-tag">bridge.oozora.top</span>
             </div>
-        </div>
-    </section>
+            <h3>BridgeDeck</h3>
+            <p>桥牌牌谱工作台：PBN 解析与编辑、DDS 双明手分析、赛事牌谱存档，以及适合上课演示的投屏模式。</p>
+            <span class="go">打开网站 →</span>
+          </a>
 
-    <div class="ring-divider"><div class="ring">◆</div></div>
-
-    <!-- 死气之炎 · 属性 -->
-    <section id="flames">
-        <div class="wrap">
-            <h2 class="flames-title reveal">死气之炎 · <span>属性</span></h2>
-            <p class="flames-sub reveal">我的七大属性技能 · <a href="./flame/index.html">用色环打开 →</a></p>
-            <div class="flames-grid">
-                <div class="flame-card reveal" style="--fc: #ff8c00;">
-                    <div class="flame-dot" style="background: radial-gradient(circle, #ff8c00, #cc5500);"></div>
-                    <h3>大空之炎</h3>
-                    <p>统合全局 · 架构设计</p>
-                </div>
-                <div class="flame-card reveal" style="--fc: #00bfff;">
-                    <div class="flame-dot" style="background: radial-gradient(circle, #00bfff, #0080c0);"></div>
-                    <h3>岚之炎</h3>
-                    <p>无所不攻 · 前端开发</p>
-                </div>
-                <div class="flame-card reveal" style="--fc: #4169e1;">
-                    <div class="flame-dot" style="background: radial-gradient(circle, #4169e1, #2040a0);"></div>
-                    <h3>雨之炎</h3>
-                    <p>镇定沉稳 · 后端开发</p>
-                </div>
-                <div class="flame-card reveal" style="--fc: #ffd700;">
-                    <div class="flame-dot" style="background: radial-gradient(circle, #ffd700, #cc9900);"></div>
-                    <h3>太阳之炎</h3>
-                    <p>积极活跃 · DevOps</p>
-                </div>
-                <div class="flame-card reveal" style="--fc: #32cd32;">
-                    <div class="flame-dot" style="background: radial-gradient(circle, #32cd32, #1a8c1a);"></div>
-                    <h3>雷之炎</h3>
-                    <p>硬如钢铁 · 系统架构</p>
-                </div>
-                <div class="flame-card reveal" style="--fc: #c0c0c0;">
-                    <div class="flame-dot" style="background: radial-gradient(circle, #c0c0c0, #808080);"></div>
-                    <h3>云之炎</h3>
-                    <p>独立自主 · 技术研究</p>
-                </div>
-                <div class="flame-card reveal" style="--fc: #9370db;">
-                    <div class="flame-dot" style="background: radial-gradient(circle, #9370db, #6040a0);"></div>
-                    <h3>雾之炎</h3>
-                    <p>虚实不定 · UI/UX 设计</p>
-                </div>
+          <a class="card" href="./md/index.html">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" />
+                  <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20" />
+                </svg>
+              </span>
+              <span class="card-tag">Notes</span>
             </div>
-        </div>
-    </section>
+            <h3>桥牌笔记</h3>
+            <p>2/1 GF、约定叫与打牌心得的个人整理，支持 LaTeX 公式与图表；会随着学习和实践持续更新。</p>
+            <span class="go">进入笔记 →</span>
+          </a>
 
-    <div class="ring-divider"><div class="ring">◆</div></div>
-
-    <!-- 联系 -->
-    <section id="contact">
-        <div class="wrap">
-            <h2 class="contact-title reveal">联系 <span>我</span></h2>
-            <p class="contact-sub reveal">「如果是为了守护重要的人，我什么都会做」</p>
-            <div class="contact-links reveal">
-                <a href="mailto:oozora_me@163.com" class="contact-link">📧 Email</a>
-                <a href="https://github.com/Oozora-me" class="contact-link">🐙 GitHub</a>
+          <a class="card" href="https://github.com/Oozora-me" target="_blank" rel="noreferrer">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16" />
+                </svg>
+              </span>
+              <span class="card-tag">Open Source</span>
             </div>
+            <h3>GitHub</h3>
+            <p>BridgeDeck 的源码、这个站点的源码，以及其它一些开源与实验项目。</p>
+            <span class="go">github.com/Oozora-me →</span>
+          </a>
         </div>
-    </section>
+      </section>
 
-    <!-- Footer -->
+      <section class="block" id="about">
+        <div class="sec-head">
+          <h2>关于</h2>
+          <span>About</span>
+        </div>
+        <div class="prose">
+          <p>
+            我在互联网行业做软件工程。喜欢干净、直接的设计，也喜欢把一件事从「大概知道」折腾到「真的弄明白」。
+            桥牌对我来说就是这样的练习场：信息不完全、要和人合作，也常常得接受不完美的选择。
+          </p>
+          <p>
+            这个站点没有广告，也不追踪访客。内容大多是写给自己看的，如果恰好对你有用，那就更好了。
+          </p>
+        </div>
+      </section>
+
+      <section class="block" id="contact">
+        <div class="sec-head">
+          <h2>联系</h2>
+          <span>Contact</span>
+        </div>
+        <div class="links">
+          <a class="link-row" href="mailto:oozora_me@163.com">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+            <strong>Email</strong>
+            <span class="value">oozora_me@163.com</span>
+          </a>
+          <a class="link-row" href="https://github.com/Oozora-me" target="_blank" rel="noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 3.1 5.4 3.4 5.4 3.4a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.8c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+            </svg>
+            <strong>GitHub</strong>
+            <span class="value">github.com/Oozora-me</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
     <footer>
-        <p>© 2026 <span>Oozora</span> · 「轮到我了！」</p>
+      <div class="container">
+        <span>© 2026 Oozora · 保持简单</span>
+        <div class="footer-links">
+          <a href="https://bridge.oozora.top/" target="_blank" rel="noreferrer">BridgeDeck</a>
+          <a href="./md/index.html">桥牌笔记</a>
+          <a href="https://github.com/Oozora-me" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
     </footer>
 
     <script>
-        // 生成死气之炎粒子
-        (function() {
-            const container = document.getElementById('particles');
-            const colors = ['#ff8c00', '#00bfff', '#ffd700', '#4169e1', '#32cd32', '#9370db'];
-            for (let i = 0; i < 30; i++) {
-                const f = document.createElement('div');
-                f.className = 'flame';
-                const size = Math.random() * 4 + 2;
-                f.style.cssText = `
-                    width: ${size}px; height: ${size}px;
-                    left: ${Math.random() * 100}%;
-                    bottom: -10px;
-                    background: ${colors[Math.floor(Math.random() * colors.length)]};
-                    animation-duration: ${Math.random() * 8 + 6}s;
-                    animation-delay: ${Math.random() * 10}s;
-                `;
-                container.appendChild(f);
-            }
-        })();
-
-        // 导航
-        function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }
-        function closeNav() { document.getElementById('navLinks').classList.remove('open'); }
-
-        // 滚动显示
-        const obs = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-        // 平滑滚动
-        document.querySelectorAll('a[href^="#"]').forEach(a => {
-            a.addEventListener('click', e => {
-                e.preventDefault();
-                const t = document.querySelector(a.getAttribute('href'));
-                if (t) t.scrollIntoView({ behavior: 'smooth' });
-            });
+      (function () {
+        var btn = document.getElementById('themeBtn');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var root = document.documentElement;
+          var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem('oz-theme', next);
+          } catch (e) {}
         });
+      })();
     </script>
-</body>
+  </body>
 </html>

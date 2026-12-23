@@ -1,6 +1,8 @@
 # Bridge
 
-> 本系列中所有的我都指代Oozora（也就是我），哦豁递归了hhh
+> 本系列中的「我」都指代 Oozora（也就是我）。
+>
+> 文档站支持 Markdown、LaTeX 数学公式（`$...$` 行内、`$$...$$` 独立公式）与 Mermaid 图，随笔记一起持续更新。
 
 本系列为我个人的理解总结，信息源主要来源于：
 
@@ -13,12 +15,12 @@
 
 ## 大纲
 
-- [Glossary](/md/index.html#bridge/01_Glossary.md)
-- [2/1 GF](/md/index.html#bridge/02_2_1_GF.md)
-- [Declarer](/md/index.html#bridge/03_Declarer.md)
-- [Defense](/md/index.html#bridge/04_Defense.md)
-- [Others](/md/index.html#bridge/06_Others.md)
-- [Conventions](/md/index.html#bridge/05_conventions/00_Index.md)
+- [Glossary](#bridge/01_Glossary.md)
+- [2/1 GF](#bridge/02_2_1_GF.md)
+- [Declarer](#bridge/03_Declarer.md)
+- [Defense](#bridge/04_Defense.md)
+- [Others](#bridge/06_Others.md)
+- [Conventions](#bridge/05_conventions/00_Index.md)
 
 ## 免责声明
 

@@ -1,331 +1,357 @@
-import { DOC_GROUPS } from "./config.js";
+import { DOC_GROUPS } from './config.js';
 
-// ===== Build lookup maps =====
-const PATH_TO_DOC = new Map();
-const PATH_TO_GROUP = new Map();
+/* ------------------------------------------------------------------ *
+ * Oozora 桥牌笔记：本地渲染的轻量文档站
+ * 依赖（均在 ./assets/ 本地加载，无 CDN）：
+ *  - marked（Markdown → HTML）
+ *  - KaTeX（$...$ / $$...$$ 数学公式）
+ *  - Mermaid（```mermaid 图表，按需懒加载）
+ * ------------------------------------------------------------------ */
 
-DOC_GROUPS.forEach(group => {
-    group.files.forEach(file => {
-        PATH_TO_DOC.set(file.path, file);
-        PATH_TO_GROUP.set(file.path, group);
-    });
+const FILES = [];
+for (const group of DOC_GROUPS) {
+  for (const file of group.files) {
+    FILES.push({ ...file, groupTitle: group.title, sub: Boolean(group.parent) });
+  }
+}
+const PATH_SET = new Set(FILES.map((f) => f.path));
+const DEFAULT_PATH = FILES[0]?.path ?? '';
+
+const articleEl = document.getElementById('article');
+const sidebarEl = document.getElementById('sidebar');
+const tocEl = document.getElementById('toc');
+const themeBtn = document.getElementById('themeBtn');
+const menuBtn = document.getElementById('menuBtn');
+const scrim = document.getElementById('scrim');
+
+const mdCache = new Map();
+const scriptCache = new Map();
+let currentPath = '';
+let renderToken = 0;
+
+/* ---------------------------- 工具 ---------------------------- */
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+}
+
+function loadScript(src) {
+  if (scriptCache.has(src)) return scriptCache.get(src);
+  const promise = new Promise((resolve, reject) => {
+    const el = document.createElement('script');
+    el.src = src;
+    el.async = true;
+    el.onload = () => resolve();
+    el.onerror = () => reject(new Error(`无法加载脚本：${src}`));
+    document.head.appendChild(el);
+  });
+  scriptCache.set(src, promise);
+  return promise;
+}
+
+function slugify(text) {
+  const base = String(text)
+    .trim()
+    .toLowerCase()
+    .replace(/[`*_~()[\]{}<>]/g, '')
+    .replace(/[^\w\u4e00-\u9fa5]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return base || 'section';
+}
+
+/* --------------------------- 侧边栏 --------------------------- */
+function buildSidebar() {
+  let html = '';
+  let lastGroup = '';
+  for (const group of DOC_GROUPS) {
+    if (group.parent && group.title !== lastGroup) {
+      html += `<div class="side-sub">${escapeHtml(group.title)}</div>`;
+    } else if (!group.parent) {
+      html += `<div class="side-group"><div class="side-title">${escapeHtml(group.title)}</div>`;
+    }
+    lastGroup = group.title;
+    for (const file of group.files) {
+      html += `<button type="button" class="side-link ${group.parent ? 'is-sub' : ''}" data-path="${escapeHtml(file.path)}">${escapeHtml(file.label)}</button>`;
+    }
+    if (!group.parent) html += '</div>';
+  }
+  html += `<div class="side-foot">
+      <div>最后更新：2026-12</div>
+      <div style="margin-top:6px">新增笔记：在 <code>md/</code> 里放好 <code>.md</code>，再到 <code>config.js</code> 登记一行即可。</div>
+    </div>`;
+  sidebarEl.innerHTML = html;
+
+  sidebarEl.addEventListener('click', (event) => {
+    const btn = event.target.closest('.side-link');
+    if (!btn) return;
+    const path = btn.dataset.path;
+    if (path && PATH_SET.has(path)) {
+      if (path !== currentPath) location.hash = `#${path}`;
+      closeNav();
+    }
+  });
+}
+
+function markActiveSidebar() {
+  sidebarEl.querySelectorAll('.side-link').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.path === currentPath);
+    if (btn.classList.contains('is-active')) btn.scrollIntoView({ block: 'nearest' });
+  });
+}
+
+function openNav() {
+  document.body.classList.add('nav-open');
+}
+function closeNav() {
+  document.body.classList.remove('nav-open');
+}
+
+/* ---------------------------- 数学公式 ---------------------------- */
+function protectMath(markdown) {
+  const math = [];
+  const add = (tex, display) => {
+    math.push({ tex: tex.trim(), display });
+    return `@@OZMATH${math.length - 1}@@`;
+  };
+  const convert = (chunk) =>
+    chunk
+      .replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => add(t, true))
+      .replace(/\\\[([\s\S]+?)\\\]/g, (_, t) => add(t, true))
+      .replace(/\\\(([\s\S]+?)\\\)/g, (_, t) => add(t, false))
+      .replace(/\$([^\s$][^$\n]*?)\$/g, (_, t) => add(t, false));
+
+  // 代码块与行内代码里不做公式替换
+  const parts = markdown.split(/(```[\s\S]*?```|`[^`\n]+`)/g);
+  const out = parts.map((part, index) => (index % 2 === 1 ? part : convert(part))).join('');
+  return { markdown: out, math };
+}
+
+function restoreMath(html, math) {
+  return html.replace(/@@OZMATH(\d+)@@/g, (_, raw) => {
+    const item = math[Number(raw)];
+    if (!item) return '';
+    if (!window.katex) return escapeHtml(item.tex);
+    try {
+      return window.katex.renderToString(item.tex, {
+        displayMode: item.display,
+        throwOnError: false,
+        strict: 'ignore',
+      });
+    } catch {
+      return escapeHtml(item.tex);
+    }
+  });
+}
+
+/* ------------------------- Markdown 渲染 ------------------------- */
+function renderMarkdown(raw, path) {
+  if (!window.marked) throw new Error('Markdown 解析器尚未加载完成，请刷新页面重试。');
+  const { markdown, math } = protectMath(raw);
+  let html = window.marked.parse(markdown, { gfm: true, breaks: false });
+  html = restoreMath(html, math);
+  articleEl.innerHTML = html;
+
+  // 链接处理：旧链接 /md/index.html#xxx → #xxx；站外链接新窗口打开
+  articleEl.querySelectorAll('a[href]').forEach((a) => {
+    const href = a.getAttribute('href') || '';
+    if (href.startsWith('/md/index.html#')) {
+      a.setAttribute('href', href.replace('/md/index.html', ''));
+    } else if (href.startsWith('/md/') && href.includes('#')) {
+      a.setAttribute('href', '#' + href.split('#')[1]);
+    } else if (/^https?:\/\//i.test(href)) {
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noreferrer');
+    }
+  });
+
+  // 表格外包一层横向滚动容器
+  articleEl.querySelectorAll('table').forEach((table) => {
+    if (table.parentElement && table.parentElement.classList.contains('table-wrap')) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'table-wrap';
+    table.parentNode.insertBefore(wrap, table);
+    wrap.appendChild(table);
+  });
+
+  // Mermaid：```mermaid → <div class="mermaid">
+  const mermaidNodes = [];
+  articleEl.querySelectorAll('pre > code.language-mermaid').forEach((code) => {
+    const pre = code.parentElement;
+    const div = document.createElement('div');
+    div.className = 'mermaid';
+    div.textContent = code.textContent || '';
+    pre.replaceWith(div);
+    mermaidNodes.push(div);
+  });
+
+  decorateHeadings();
+  buildToc();
+  appendPager(path);
+  appendCredit();
+
+  return mermaidNodes;
+}
+
+function decorateHeadings() {
+  const used = new Map();
+  articleEl.querySelectorAll('h1, h2, h3, h4').forEach((heading) => {
+    const text = heading.textContent || '';
+    let id = slugify(text);
+    if (used.has(id)) {
+      const next = used.get(id) + 1;
+      used.set(id, next);
+      id = `${id}-${next}`;
+    } else {
+      used.set(id, 0);
+    }
+    heading.id = `sec-${id}`;
+  });
+}
+
+function buildToc() {
+  const headings = [...articleEl.querySelectorAll('h2, h3')];
+  if (!headings.length) {
+    tocEl.innerHTML = '';
+    tocEl.style.display = 'none';
+    return;
+  }
+  tocEl.style.display = '';
+  tocEl.innerHTML =
+    '<div class="toc-title">本页目录</div>' +
+    headings
+      .map(
+        (h) =>
+          `<a href="#${h.id}" data-target="${h.id}" class="${h.tagName === 'H3' ? 'lv3' : ''}">${escapeHtml(h.textContent || '')}</a>`,
+      )
+      .join('');
+  tocEl.onclick = (event) => {
+    const link = event.target.closest('a[data-target]');
+    if (!link) return;
+    event.preventDefault();
+    const target = document.getElementById(link.dataset.target);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+}
+
+function appendPager(path) {
+  const index = FILES.findIndex((f) => f.path === path);
+  const prev = index > 0 ? FILES[index - 1] : null;
+  const next = index >= 0 && index < FILES.length - 1 ? FILES[index + 1] : null;
+  if (!prev && !next) return;
+  const nav = document.createElement('nav');
+  nav.className = 'pager';
+  nav.innerHTML = `
+    ${prev ? `<a href="#${escapeHtml(prev.path)}"><span>上一篇</span>${escapeHtml(prev.label)}</a>` : '<span></span>'}
+    ${next ? `<a href="#${escapeHtml(next.path)}"><span>下一篇</span>${escapeHtml(next.label)}</a>` : '<span></span>'}
+  `;
+  articleEl.appendChild(nav);
+}
+
+function appendCredit() {
+  const div = document.createElement('div');
+  div.className = 'foot-credit';
+  div.innerHTML = '笔记内容仅代表个人理解，欢迎交流指正 · <a href="../index.html">Oozora</a> · <a href="https://bridge.oozora.top/" target="_blank" rel="noreferrer">BridgeDeck</a>';
+  articleEl.appendChild(div);
+}
+
+/* --------------------------- 加载与渲染 --------------------------- */
+function currentTheme() {
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+}
+
+async function loadMarkdown(path) {
+  if (mdCache.has(path)) return mdCache.get(path);
+  const res = await fetch(`./${path}`, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`读取 ${path} 失败（HTTP ${res.status}）`);
+  const text = await res.text();
+  mdCache.set(path, text);
+  return text;
+}
+
+async function renderFile(path) {
+  const token = ++renderToken;
+  currentPath = path;
+  markActiveSidebar();
+  articleEl.innerHTML = '<div class="status">正在加载笔记…</div>';
+  tocEl.innerHTML = '';
+  try {
+    const raw = await loadMarkdown(path);
+    if (token !== renderToken) return;
+    const mermaidNodes = renderMarkdown(raw, path);
+    document.title = `${FILES.find((f) => f.path === path)?.label ?? '桥牌笔记'} · Oozora`;
+    if (mermaidNodes.length) {
+      try {
+        await loadScript('./assets/mermaid.min.js');
+        if (token !== renderToken) return;
+        window.mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: 'strict',
+          theme: currentTheme() === 'dark' ? 'dark' : 'neutral',
+          fontFamily: 'inherit',
+          flowchart: { htmlLabels: false, useMaxWidth: true },
+        });
+        await window.mermaid.run({ nodes: mermaidNodes });
+      } catch (error) {
+        mermaidNodes.forEach((node) => {
+          node.textContent = `图表渲染失败：${error instanceof Error ? error.message : String(error)}`;
+        });
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  } catch (error) {
+    if (token !== renderToken) return;
+    articleEl.innerHTML = `<div class="status">加载失败：${escapeHtml(error instanceof Error ? error.message : String(error))}</div>`;
+  }
+}
+
+function resolvePathFromHash() {
+  const raw = location.hash.replace(/^#/, '');
+  if (!raw) return null;
+  try {
+    const decoded = decodeURIComponent(raw);
+    return PATH_SET.has(decoded) ? decoded : null;
+  } catch {
+    return null;
+  }
+}
+
+function handleRoute() {
+  const path = resolvePathFromHash() ?? currentPath ?? DEFAULT_PATH;
+  if (!path) {
+    articleEl.innerHTML = '<div class="status">还没有任何笔记。请先在 md/config.js 中登记文档。</div>';
+    return;
+  }
+  renderFile(path);
+}
+
+function toggleTheme() {
+  const next = currentTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try {
+    localStorage.setItem('oz-theme', next);
+  } catch {
+    /* ignore */
+  }
+  if (currentPath) renderFile(currentPath);
+}
+
+/* ---------------------------- 启动 ---------------------------- */
+buildSidebar();
+menuBtn?.addEventListener('click', () => {
+  if (document.body.classList.contains('nav-open')) closeNav();
+  else openNav();
+});
+scrim?.addEventListener('click', closeNav);
+themeBtn?.addEventListener('click', toggleTheme);
+window.addEventListener('hashchange', () => {
+  const path = resolvePathFromHash();
+  if (path && path !== currentPath) renderFile(path);
+});
+window.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeNav();
 });
 
-// ===== Sidebar =====
-function renderSidebar() {
-    const nav = document.getElementById("sidebarNav");
-    let html = "";
-
-    // Group by parent
-    const mainGroups = DOC_GROUPS.filter(g => !g.parent);
-    const subGroups = DOC_GROUPS.filter(g => g.parent);
-
-    mainGroups.forEach((group) => {
-        html += `<div class="nav-group">`;
-        html += `<div class="nav-group-title">${group.title}</div>`;
-        group.files.forEach((file, i) => {
-            const id = `${group.title}-${i}`;
-            html += `<a class="nav-item" data-id="${id}" data-path="${file.path}" data-label="${file.label}">`;
-            html += `<span class="nav-label">${file.label}</span>`;
-            html += `</a>`;
-        });
-
-        // Find child groups
-        const children = subGroups.filter(g => g.parent === group.title);
-        children.forEach((child) => {
-            const folderLabel = child.label || child.title;
-            html += `<div class="nav-folder">`;
-            html += `<div class="nav-folder-header" data-folder="${child.title}">`;
-            html += `<span class="arrow">▶</span>`;
-            html += `<span>${folderLabel}</span>`;
-            html += `</div>`;
-            html += `<div class="nav-folder-children" id="folder-${child.title}">`;
-            child.files.forEach((file, i) => {
-                const id = `${child.title}-${i}`;
-                html += `<a class="nav-item" data-id="${id}" data-path="${file.path}" data-label="${file.label}">`;
-                html += `<span class="nav-label">${file.label}</span>`;
-                html += `</a>`;
-            });
-            html += `</div>`;
-            html += `</div>`;
-        });
-
-        html += `</div>`;
-    });
-    nav.innerHTML = html;
-
-    // Bind doc click
-    nav.querySelectorAll(".nav-item").forEach((item) => {
-        item.addEventListener("click", () => {
-            loadDoc(item.dataset.path, item.dataset.label);
-            setActiveNav(item);
-            closeSidebar();
-        });
-    });
-
-    // Bind folder toggle
-    nav.querySelectorAll(".nav-folder-header").forEach((header) => {
-        header.addEventListener("click", () => {
-            const folder = header.dataset.folder;
-            const children = document.getElementById(`folder-${folder}`);
-            header.classList.toggle("expanded");
-            children.classList.toggle("expanded");
-        });
-    });
-}
-
-function setActiveNav(activeItem) {
-    document
-        .querySelectorAll(".nav-item")
-        .forEach((el) => el.classList.remove("active"));
-    if (activeItem) activeItem.classList.add("active");
-}
-
-function setActiveNavByPath(path) {
-    const navItem = document.querySelector(`.nav-item[data-path="${path}"]`);
-    if (!navItem) return;
-
-    setActiveNav(navItem);
-
-    // Expand parent folder if in sub-group
-    const group = PATH_TO_GROUP.get(path);
-    if (!group || !group.parent) return;
-
-    // Expand the folder
-    const folderHeader = document.querySelector(`.nav-folder-header[data-folder="${group.title}"]`);
-    const folderChildren = document.getElementById(`folder-${group.title}`);
-
-    if (folderHeader) folderHeader.classList.add("expanded");
-    if (folderChildren) folderChildren.classList.add("expanded");
-
-    // Scroll nav item into view
-    navItem.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-
-// ===== Mobile sidebar =====
-function closeSidebar() {
-    document.getElementById("sidebar").classList.remove("open");
-    document
-        .getElementById("sidebarOverlay")
-        .classList.remove("show");
-}
-
-function initMobileSidebar() {
-    document
-        .getElementById("sidebarToggle")
-        .addEventListener("click", () => {
-            document.getElementById("sidebar").classList.toggle("open");
-            document
-                .getElementById("sidebarOverlay")
-                .classList.toggle("show");
-        });
-
-    document
-        .getElementById("sidebarOverlay")
-        .addEventListener("click", closeSidebar);
-}
-
-// ===== Breadcrumb =====
-function updateBreadcrumb(path) {
-    const group = PATH_TO_GROUP.get(path);
-    const doc = PATH_TO_DOC.get(path);
-    if (!group || !doc) return;
-
-    const breadcrumbEl = document.getElementById("breadcrumbCurrent");
-    
-    // Find root group (Bridge)
-    const rootGroup = group.parent 
-        ? DOC_GROUPS.find(g => g.title === group.parent)
-        : group;
-    const rootLabel = rootGroup ? (rootGroup.label || rootGroup.title) : "Bridge";
-    
-    if (group.parent) {
-        // Sub-group: Bridge / 05 - Conventions / 00 - Index
-        breadcrumbEl.innerHTML = `${rootLabel} / ${group.label || group.title} / ${doc.label}`;
-    } else {
-        // Main group: Bridge / 00 - Index
-        breadcrumbEl.innerHTML = `${rootLabel} / ${doc.label}`;
-    }
-}
-
-// ===== Load & Render MD =====
-async function loadDoc(path, label) {
-    const content = document.getElementById("mdContent");
-    content.innerHTML = '<div class="loading">加载中</div>';
-    
-    // Update breadcrumb
-    updateBreadcrumb(path);
-    
-    document.title = `${label || "Docs"} - Oozora`;
-
-    // Update URL hash
-    window.location.hash = encodeURIComponent(path);
-
-    try {
-        const res = await fetch(path);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const md = await res.text();
-        renderMarkdown(md);
-    } catch (err) {
-        content.innerHTML = `<p style="color: var(--text-muted);">无法加载文档：<code>${path}</code><br><small>${err.message}</small></p>`;
-    }
-}
-
-function renderMarkdown(md) {
-    const content = document.getElementById("mdContent");
-
-    // Configure marked
-    marked.setOptions({
-        gfm: true,
-        breaks: false,
-    });
-
-    content.innerHTML = marked.parse(md);
-
-    // Render mermaid blocks
-    renderMermaid(content);
-
-    // Handle links: external -> new tab, internal -> router navigation
-    content.querySelectorAll("a").forEach((a) => {
-        const href = a.getAttribute("href");
-        if (!href) return;
-
-        // External link
-        if (href.startsWith("http")) {
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            return;
-        }
-
-        // Internal doc link: /md/index.html#bridge/xxx.md
-        if (href.startsWith("/md/index.html#")) {
-            a.addEventListener("click", (e) => {
-                e.preventDefault();
-                const path = href.replace("/md/index.html#", "");
-                const doc = PATH_TO_DOC.get(path);
-                if (doc) {
-                    loadDoc(path, doc.label);
-                    setActiveNavByPath(path);
-                    // Update URL without reloading
-                    window.history.pushState(null, "", href);
-                }
-            });
-        }
-    });
-
-    // Build TOC
-    buildToc(content);
-}
-
-// ===== Mermaid =====
-async function renderMermaid(container) {
-    const codeBlocks = container.querySelectorAll("code.language-mermaid");
-    if (codeBlocks.length === 0) return;
-    if (typeof mermaid === "undefined") return;
-
-    // Init mermaid
-    mermaid.initialize({
-        startOnLoad: false,
-        theme: "default",
-        securityLevel: "loose",
-    });
-
-    for (let i = 0; i < codeBlocks.length; i++) {
-        const code = codeBlocks[i];
-        const pre = code.parentElement;
-        const graphDef = code.textContent;
-
-        try {
-            const { svg } = await mermaid.render(`mermaid-${Date.now()}-${i}`, graphDef);
-            const div = document.createElement("div");
-            div.className = "mermaid-chart";
-            div.innerHTML = svg;
-            pre.replaceWith(div);
-        } catch (err) {
-            pre.outerHTML = `<div class="mermaid-error">Mermaid 渲染失败: ${err.message}</div>`;
-        }
-    }
-}
-
-// ===== TOC =====
-function buildToc(container) {
-    const tocLinks = document.getElementById("tocLinks");
-    const headings = container.querySelectorAll("h2, h3, h4");
-    tocLinks.innerHTML = "";
-
-    headings.forEach((h, i) => {
-        if (!h.id) h.id = `heading-${i}`;
-        const a = document.createElement("a");
-        a.className = "toc-link";
-        a.href = `#${h.id}`;
-        a.textContent = h.textContent;
-        a.dataset.level = h.tagName.replace("H", "");
-        tocLinks.appendChild(a);
-    });
-
-    // Highlight active on scroll
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                const link = tocLinks.querySelector(
-                    `a[href="#${entry.target.id}"]`,
-                );
-                if (link) {
-                    if (entry.isIntersecting) {
-                        tocLinks
-                            .querySelectorAll(".toc-link")
-                            .forEach((l) =>
-                                l.classList.remove("active"),
-                            );
-                        link.classList.add("active");
-                    }
-                }
-            });
-        },
-        { rootMargin: "-80px 0px -70% 0px", threshold: 0 },
-    );
-
-    headings.forEach((h) => observer.observe(h));
-}
-
-// ===== Init =====
-export function init() {
-    renderSidebar();
-    initMobileSidebar();
-
-    // Load from hash or first doc
-    const hash = decodeURIComponent(window.location.hash.slice(1));
-    if (hash) {
-        const navItem = document.querySelector(
-            `.nav-item[data-path="${hash}"]`,
-        );
-        if (navItem) {
-            loadDoc(navItem.dataset.path, navItem.dataset.label);
-            setActiveNavByPath(hash);
-        } else {
-            loadDoc(
-                DOC_GROUPS[0].files[0].path,
-                DOC_GROUPS[0].files[0].label,
-            );
-            setActiveNav(document.querySelector(".nav-item"));
-        }
-    } else {
-        loadDoc(
-            DOC_GROUPS[0].files[0].path,
-            DOC_GROUPS[0].files[0].label,
-        );
-        setActiveNav(document.querySelector(".nav-item"));
-    }
-
-    // Hash change
-    window.addEventListener("hashchange", () => {
-        const h = decodeURIComponent(window.location.hash.slice(1));
-        const navItem = document.querySelector(
-            `.nav-item[data-path="${h}"]`,
-        );
-        if (navItem) {
-            loadDoc(navItem.dataset.path, navItem.dataset.label);
-            setActiveNavByPath(h);
-        }
-    });
+if (!window.marked) {
+  articleEl.innerHTML = '<div class="status">解析器加载失败，请刷新页面重试。</div>';
+} else {
+  handleRoute();
 }

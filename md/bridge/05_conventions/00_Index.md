@@ -10,7 +10,7 @@
 
 ## 大纲
 
-1. [Opening 1NT](/md/index.html#bridge/05_conventions/01_Opening_1NT.md)
-2. [Constructive bidding](/md/index.html#bridge/05_conventions/02_Constructive_bidding.md)
-3. [Slam bidding](/md/index.html#bridge/05_conventions/03_Slam_bidding.md)
-4. [Defensive bidding](/md/index.html#bridge/05_conventions/04_Defensive_bidding.md)
+1. [Opening 1NT](#bridge/05_conventions/01_Opening_1NT.md)
+2. [Constructive bidding](#bridge/05_conventions/02_Constructive_bidding.md)
+3. [Slam bidding](#bridge/05_conventions/03_Slam_bidding.md)
+4. [Defensive bidding](#bridge/05_conventions/04_Defensive_bidding.md)

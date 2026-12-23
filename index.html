@@ -401,7 +401,7 @@
         border: 1px solid var(--line);
         border-radius: 20px;
         background:
-          radial-gradient(ellipse 55% 75% at 78% 50%, rgba(255, 140, 0, 0.09), transparent 70%),
+          radial-gradient(ellipse 60% 75% at 78% 50%, rgba(226, 178, 104, 0.06), transparent 72%),
           var(--surface);
         box-shadow: var(--shadow-card);
       }
@@ -454,29 +454,26 @@
         align-items: center;
         justify-content: center;
         gap: 2px;
-        background: radial-gradient(circle at 34% 28%, #ffd48f, #ff8c00 58%, #dd6b00);
-        color: #3a2000;
-        border: 4px solid color-mix(in srgb, #fff 55%, #ffb85c);
+        background: radial-gradient(circle at 34% 28%, #fff3dc, #f3d09a 58%, #e4b472);
+        color: #4a3313;
+        border: 3px solid rgba(255, 252, 244, 0.86);
         box-shadow:
-          0 0 0 10px rgba(255, 140, 0, 0.12),
-          0 20px 34px -16px rgba(190, 96, 0, 0.55);
+          0 0 0 8px rgba(232, 186, 118, 0.12),
+          0 16px 30px -18px rgba(150, 104, 44, 0.42);
         transition: transform 0.2s ease, box-shadow 0.2s ease;
       }
-      .orbit-center:hover {
-        transform: translate(-50%, -50%) scale(1.04);
-      }
       .orbit-center strong {
-        font-family: var(--font-serif);
-        font-size: 23px;
-        font-weight: 700;
-        letter-spacing: 0.12em;
+        font-family: var(--font-sans);
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
         line-height: 1.1;
       }
       .orbit-center span {
-        font-size: 11.5px;
-        font-weight: 600;
+        font-size: 11px;
+        font-weight: 500;
         letter-spacing: 0.02em;
-        color: rgba(58, 32, 0, 0.72);
+        color: rgba(74, 51, 19, 0.7);
       }
       .orbit-node {
         position: absolute;
@@ -490,32 +487,32 @@
         width: 76px;
         transition: transform 0.18s ease;
       }
-      .orbit-node:hover {
-        transform: translate(-50%, -50%) scale(1.07);
-      }
       .orbit-node .orb {
         display: grid;
         place-items: center;
-        width: 44px;
-        height: 44px;
+        width: 42px;
+        height: 42px;
         border-radius: 50%;
-        font-family: var(--font-serif);
-        font-size: 18px;
-        font-weight: 700;
+        font-family: var(--font-sans);
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
         color: var(--orb-ink, #fff);
         background: radial-gradient(circle at 34% 28%, var(--fc1), var(--fc2));
+        border: 2px solid rgba(255, 255, 255, 0.55);
         box-shadow:
-          0 0 0 5px color-mix(in srgb, var(--fc2) 13%, transparent),
-          0 10px 18px -10px color-mix(in srgb, var(--fc2) 80%, transparent);
+          0 0 0 4px color-mix(in srgb, var(--fc2) 9%, transparent),
+          0 8px 16px -10px color-mix(in srgb, var(--fc2) 55%, transparent);
+      }
+      [data-theme='dark'] .orbit-node .orb,
+      [data-theme='dark'] .orbit-center {
+        border-color: rgba(255, 255, 255, 0.22);
       }
       .orbit-node .orb-name {
         font-size: 11px;
         line-height: 1.2;
         color: var(--muted);
         white-space: nowrap;
-      }
-      .orbit-node:hover .orb-name {
-        color: var(--ink);
       }
       @media (max-width: 820px) {
         .flame-panel {
@@ -701,33 +698,32 @@
               除了写代码和打桥牌，我也很喜欢《家庭教师 HITMAN REBORN!》。七种死气之炎各有颜色与性子，
               大空包容着岚、雨、晴、雷、云、雾。
             </p>
-            <p>我把它们摆成了一枚以「大空」为中心的环，点进去可以慢慢看每一种火焰。</p>
-            <a class="btn is-primary" href="./flame/index.html">打开死气之炎 <span aria-hidden="true">→</span></a>
+            <p>我把它们摆成了一枚以「大空」为中心的环，七种火焰各自的颜色与位置，也是一点小小的喜好。</p>
           </div>
           <div class="flame-orbit" aria-label="七种死气之炎：大空与周围的六种火焰">
             <span class="orbit-ring" aria-hidden="true"></span>
-            <a class="orbit-center" href="./flame/index.html" title="大空 · 沢田纲吉 · 调和 / 包容">
+            <div class="orbit-center" title="大空 · 沢田纲吉 · 调和 / 包容">
               <strong>大空</strong>
               <span>沢田纲吉</span>
-            </a>
-            <a class="orbit-node" style="--x: 50%; --y: 10%; --fc1: #ff9d8a; --fc2: #d62839" href="./flame/index.html#storm" title="岚 · 狱寺隼人 · 分解 / 破坏">
+            </div>
+            <div class="orbit-node" style="--x: 50%; --y: 10%; --fc1: #f7c9c0; --fc2: #e5968c; --orb-ink: #5a231d" title="岚 · 狱寺隼人 · 分解 / 破坏">
               <span class="orb">岚</span><span class="orb-name">狱寺隼人</span>
-            </a>
-            <a class="orbit-node" style="--x: 85%; --y: 30%; --fc1: #7aa7ff; --fc2: #3b62d9" href="./flame/index.html#rain" title="雨 · 山本武 · 镇定 / 洗涤">
+            </div>
+            <div class="orbit-node" style="--x: 85%; --y: 30%; --fc1: #c8d8f8; --fc2: #96b0e2; --orb-ink: #20335a" title="雨 · 山本武 · 镇定 / 洗涤">
               <span class="orb">雨</span><span class="orb-name">山本武</span>
-            </a>
-            <a class="orbit-node" style="--x: 85%; --y: 70%; --fc1: #ffe27a; --fc2: #e0a400; --orb-ink: #4a3400" href="./flame/index.html#sun" title="晴 · 笹川了平 · 活跃 / 治愈">
+            </div>
+            <div class="orbit-node" style="--x: 85%; --y: 70%; --fc1: #f9ebc0; --fc2: #e6cf88; --orb-ink: #554216" title="晴 · 笹川了平 · 活跃 / 治愈">
               <span class="orb">晴</span><span class="orb-name">笹川了平</span>
-            </a>
-            <a class="orbit-node" style="--x: 50%; --y: 90%; --fc1: #8ee88e; --fc2: #27a832" href="./flame/index.html#lightning" title="雷 · 蓝波 · 钢铁 / 防御">
+            </div>
+            <div class="orbit-node" style="--x: 50%; --y: 90%; --fc1: #c7ebd0; --fc2: #94cfa5; --orb-ink: #224d2f" title="雷 · 蓝波 · 钢铁 / 防御">
               <span class="orb">雷</span><span class="orb-name">蓝波</span>
-            </a>
-            <a class="orbit-node" style="--x: 15%; --y: 70%; --fc1: #b9a3ee; --fc2: #7752cf" href="./flame/index.html#cloud" title="云 · 云雀恭弥 · 独立 / 自主">
+            </div>
+            <div class="orbit-node" style="--x: 15%; --y: 70%; --fc1: #d9d0f4; --fc2: #b1a2e0; --orb-ink: #32275a" title="云 · 云雀恭弥 · 独立 / 自主">
               <span class="orb">云</span><span class="orb-name">云雀恭弥</span>
-            </a>
-            <a class="orbit-node" style="--x: 15%; --y: 30%; --fc1: #9d97e8; --fc2: #5a4bb5" href="./flame/index.html#mist" title="雾 · 六道骸 · 虚实 / 幻术">
+            </div>
+            <div class="orbit-node" style="--x: 15%; --y: 30%; --fc1: #cdcbf1; --fc2: #a3a0dc; --orb-ink: #2c2a52" title="雾 · 六道骸 · 虚实 / 幻术">
               <span class="orb">雾</span><span class="orb-name">六道骸</span>
-            </a>
+            </div>
           </div>
         </div>
       </section>

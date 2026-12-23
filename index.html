@@ -454,12 +454,12 @@
         align-items: center;
         justify-content: center;
         gap: 2px;
-        background: radial-gradient(circle at 34% 28%, #fff3dc, #f3d09a 58%, #e4b472);
+        background: radial-gradient(circle at 30% 24%, #fff4dc 0%, #f6d192 52%, #e3a955 100%);
         color: #4a3313;
-        border: 3px solid rgba(255, 252, 244, 0.86);
+        border: 3px solid rgba(255, 252, 244, 0.9);
         box-shadow:
-          0 0 0 8px rgba(232, 186, 118, 0.12),
-          0 16px 30px -18px rgba(150, 104, 44, 0.42);
+          0 0 0 8px rgba(232, 186, 118, 0.14),
+          0 16px 30px -18px rgba(150, 104, 44, 0.46);
         transition: transform 0.2s ease, box-shadow 0.2s ease;
       }
       .orbit-center strong {
@@ -498,11 +498,11 @@
         font-weight: 600;
         letter-spacing: 0.02em;
         color: var(--orb-ink, #fff);
-        background: radial-gradient(circle at 34% 28%, var(--fc1), var(--fc2));
-        border: 2px solid rgba(255, 255, 255, 0.55);
+        background: radial-gradient(circle at 30% 24%, var(--fc1) 0%, var(--fc2) 56%, var(--fc3) 100%);
+        border: 2px solid rgba(255, 255, 255, 0.58);
         box-shadow:
-          0 0 0 4px color-mix(in srgb, var(--fc2) 9%, transparent),
-          0 8px 16px -10px color-mix(in srgb, var(--fc2) 55%, transparent);
+          0 0 0 4px color-mix(in srgb, var(--fc2) 13%, transparent),
+          0 8px 16px -10px color-mix(in srgb, var(--fc3) 58%, transparent);
       }
       [data-theme='dark'] .orbit-node .orb,
       [data-theme='dark'] .orbit-center {
@@ -695,10 +695,12 @@
           <div class="flame-copy">
             <h3>大空，容纳六种火焰</h3>
             <p>
-              除了写代码和打桥牌，我也很喜欢《家庭教师 HITMAN REBORN!》。七种死气之炎各有颜色与性子，
-              大空包容着岚、雨、晴、雷、云、雾。
+              除了写代码和打桥牌，我也很喜欢《家庭教师 HITMAN REBORN!》。作品里把死气之炎分成七种属性：大空是调和、包容一切，
+              岚是分解，雨是镇静，晴是活性，雷是硬化，云是增殖，雾是构筑。
             </p>
-            <p>我把它们摆成了一枚以「大空」为中心的环，七种火焰各自的颜色与位置，也是一点小小的喜好。</p>
+            <p>
+              沢田纲吉承袭大空，六位守护者各守一种属性：狱寺隼人（岚）、山本武（雨）、笹川了平（晴）、蓝波（雷）、云雀恭弥（云）、六道骸（雾）。
+            </p>
           </div>
           <div class="flame-orbit" aria-label="七种死气之炎：大空与周围的六种火焰">
             <span class="orbit-ring" aria-hidden="true"></span>
@@ -706,22 +708,22 @@
               <strong>大空</strong>
               <span>沢田纲吉</span>
             </div>
-            <div class="orbit-node" style="--x: 50%; --y: 10%; --fc1: #f7c9c0; --fc2: #e5968c; --orb-ink: #5a231d" title="岚 · 狱寺隼人 · 分解 / 破坏">
+            <div class="orbit-node" style="--x: 50%; --y: 10%; --fc1: #ffe0d5; --fc2: #f29a86; --fc3: #cf5f4d; --orb-ink: #4a1a12" title="岚 · 狱寺隼人 · 分解 / 破坏">
               <span class="orb">岚</span><span class="orb-name">狱寺隼人</span>
             </div>
-            <div class="orbit-node" style="--x: 85%; --y: 30%; --fc1: #c8d8f8; --fc2: #96b0e2; --orb-ink: #20335a" title="雨 · 山本武 · 镇定 / 洗涤">
+            <div class="orbit-node" style="--x: 85%; --y: 30%; --fc1: #d9e9ff; --fc2: #8fb5f2; --fc3: #466fc4; --orb-ink: #102a55" title="雨 · 山本武 · 镇静 / 洗涤">
               <span class="orb">雨</span><span class="orb-name">山本武</span>
             </div>
-            <div class="orbit-node" style="--x: 85%; --y: 70%; --fc1: #f9ebc0; --fc2: #e6cf88; --orb-ink: #554216" title="晴 · 笹川了平 · 活跃 / 治愈">
+            <div class="orbit-node" style="--x: 85%; --y: 70%; --fc1: #fff6cf; --fc2: #f4d66f; --fc3: #c79922; --orb-ink: #4a3606" title="晴 · 笹川了平 · 活性 / 治愈">
               <span class="orb">晴</span><span class="orb-name">笹川了平</span>
             </div>
-            <div class="orbit-node" style="--x: 50%; --y: 90%; --fc1: #c7ebd0; --fc2: #94cfa5; --orb-ink: #224d2f" title="雷 · 蓝波 · 钢铁 / 防御">
+            <div class="orbit-node" style="--x: 50%; --y: 90%; --fc1: #d8f7e1; --fc2: #72cf93; --fc3: #2e9560; --orb-ink: #0d3a24" title="雷 · 蓝波 · 硬化 / 防御">
               <span class="orb">雷</span><span class="orb-name">蓝波</span>
             </div>
-            <div class="orbit-node" style="--x: 15%; --y: 70%; --fc1: #d9d0f4; --fc2: #b1a2e0; --orb-ink: #32275a" title="云 · 云雀恭弥 · 独立 / 自主">
+            <div class="orbit-node" style="--x: 15%; --y: 70%; --fc1: #eadcff; --fc2: #b08cec; --fc3: #7349bd; --orb-ink: #2a1550" title="云 · 云雀恭弥 · 增殖 / 独立">
               <span class="orb">云</span><span class="orb-name">云雀恭弥</span>
             </div>
-            <div class="orbit-node" style="--x: 15%; --y: 30%; --fc1: #cdcbf1; --fc2: #a3a0dc; --orb-ink: #2c2a52" title="雾 · 六道骸 · 虚实 / 幻术">
+            <div class="orbit-node" style="--x: 15%; --y: 30%; --fc1: #d8e1ff; --fc2: #8497e3; --fc3: #4755ac; --orb-ink: #141a4a" title="雾 · 六道骸 · 构筑 / 幻术">
               <span class="orb">雾</span><span class="orb-name">六道骸</span>
             </div>
           </div>

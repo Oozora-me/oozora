@@ -451,7 +451,8 @@ function resolvePathFromHash() {
 }
 
 function handleRoute() {
-  const path = resolvePathFromHash() ?? currentPath ?? DEFAULT_PATH;
+  // 首次无 hash 进入时 currentPath 为空字符串，必须用 || 才会落到默认文档
+  const path = resolvePathFromHash() || currentPath || DEFAULT_PATH;
   if (!path) {
     articleEl.innerHTML = '<div class="status">还没有任何笔记。请先在 md/config.js 中登记文档。</div>';
     return;

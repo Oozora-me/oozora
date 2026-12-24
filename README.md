@@ -2,7 +2,7 @@
 
 个人主页 + 桥牌笔记的静态站点，纯手写 HTML/CSS/JS，无构建步骤、无依赖。
 
-线上地址：[https://oozora.top](https://oozora.top)（同机部署 [BridgeDeck](https://bridge.oozora.top/)）。
+线上地址：[https://oozora.top](https://oozora.top)（同机部署 [Hayato](https://bridge.oozora.top/)）。
 
 ## 目录结构
 
@@ -59,7 +59,7 @@ COPYFILE_DISABLE=1 tar -czf - --exclude=.git --exclude=.DS_Store --exclude=tmp .
   1. 在 `md/bridge/`（或 `md/bridge/05_conventions/`）新建 `.md` 文件，用 Markdown 写，支持 `$...$` 公式（KaTeX）和 ` ```mermaid ` 图。
   2. 在 `md/config.js` 的 `DOC_GROUPS` 里登记 `{ path: 'bridge/xxx.md', label: 'xx · 标题' }`，`path` 相对 `md/` 目录，菜单顺序即数组顺序。
   3. 笔记页的地址形如 `md/index.html#bridge/00_Index.md`，可直接分享该链接。
-- **项目卡片**：首页的项目入口（BridgeDeck、桥牌笔记）直接写在 `index.html` 里，改文案/链接搜 `bridge.oozora.top` 和 `./md/index.html`。
+- **项目卡片**：首页的项目入口（Hayato、桥牌笔记）直接写在 `index.html` 里，改文案/链接搜 `bridge.oozora.top` 和 `./md/index.html`。
 
 ## 许可
 

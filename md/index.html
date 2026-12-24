@@ -523,39 +523,193 @@
         color: var(--muted);
         font-size: 13.5px;
       }
-      .pager {
+      /* 叫牌流程区块（```auction 代码块渲染） */
+      .article .auction {
+        margin: 1.1em 0;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        overflow: hidden;
+      }
+      .auction-head {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        background: var(--surface-2);
+        border-bottom: 1px solid var(--line);
+      }
+      .auction-seat {
+        padding: 8px 4px;
+        text-align: center;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+      }
+      .auction-seat.is-dealer {
+        color: var(--gold);
+      }
+      .auction-seat.is-dealer::after {
+        content: '';
+        display: block;
+        width: 4px;
+        height: 4px;
+        margin: 3px auto 0;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+      .auction-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .auction-row + .auction-row .auction-cell {
+        border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+      }
+      .auction-cell {
         display: flex;
-        justify-content: space-between;
+        align-items: center;
+        justify-content: center;
+        min-height: 38px;
+        padding: 5px 4px;
+      }
+      .auction-cell.is-ew {
+        background: color-mix(in srgb, var(--surface-2) 55%, transparent);
+      }
+      .bid {
+        display: inline-flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 1px;
+        min-width: 40px;
+        padding: 3px 8px;
+        border-radius: 8px;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.35;
+        letter-spacing: 0.01em;
+      }
+      .bid-pass {
+        border: 1px solid var(--line);
+        background: var(--surface-2);
+        color: var(--muted);
+        font-family: var(--font-sans);
+        font-size: 11.5px;
+        font-weight: 500;
+      }
+      .bid-contract {
+        background: var(--primary-soft);
+        color: var(--primary);
+      }
+      .bid-contract.is-red {
+        color: var(--danger);
+      }
+      .bid-double {
+        background: var(--danger);
+        color: #fdf6ee;
+      }
+      .bid-unknown {
+        border: 1px dashed var(--gold);
+        background: var(--gold-soft);
+        color: var(--gold);
+      }
+
+      /* 上一篇 / 下一篇 */
+      .pager {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
-        margin-top: 42px;
-        padding-top: 18px;
+        margin-top: 48px;
+        padding-top: 20px;
         border-top: 1px solid var(--line);
       }
       .pager a {
         display: flex;
-        flex-direction: column;
-        gap: 2px;
-        max-width: 48%;
-        padding: 10px 14px;
+        align-items: center;
+        gap: 11px;
+        min-width: 0;
+        padding: 12px 14px;
         border: 1px solid var(--line);
-        border-radius: 12px;
+        border-radius: 14px;
         background: var(--surface);
         color: var(--ink-2);
-        font-size: 13px;
-        transition: border-color 0.15s ease;
+        text-decoration: none;
+        transition:
+          border-color 0.18s ease,
+          background 0.18s ease,
+          box-shadow 0.18s ease,
+          transform 0.18s ease;
       }
       .pager a:hover {
         border-color: var(--gold);
+        background: var(--surface-2);
+        box-shadow: var(--shadow-card);
+        transform: translateY(-1px);
       }
-      .pager a span {
+      .pager .pg-icon {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        color: var(--gold);
+        font-size: 15px;
+        line-height: 1;
+        transition:
+          background 0.18s ease,
+          color 0.18s ease;
+      }
+      .pager a:hover .pg-icon {
+        background: var(--gold);
+        color: var(--surface);
+      }
+      .pager .pg-text {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        min-width: 0;
+      }
+      .pager .pg-dir {
         font-size: 10.5px;
         letter-spacing: 0.1em;
-        text-transform: uppercase;
         color: var(--muted);
       }
-      .pager a:last-child {
+      .pager .pg-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .pager .pg-next {
+        grid-column: 2;
+        flex-direction: row-reverse;
         text-align: right;
-        margin-left: auto;
+      }
+      .pager .pg-next .pg-text {
+        align-items: flex-end;
+      }
+      .pager .pg-prev {
+        grid-column: 1;
+      }
+      @media (max-width: 560px) {
+        .pager {
+          grid-template-columns: 1fr;
+        }
+        .pager .pg-prev,
+        .pager .pg-next {
+          grid-column: auto;
+          flex-direction: row;
+          text-align: left;
+        }
+        .pager .pg-next .pg-text {
+          align-items: flex-start;
+        }
       }
       .foot-credit {
         margin-top: 26px;
@@ -581,7 +735,7 @@
       </a>
       <div class="topbar-spacer"></div>
       <a class="top-link hide-sm" href="../index.html">个人主页</a>
-      <a class="top-link is-primary hide-sm" href="https://bridge.oozora.top/" target="_blank" rel="noreferrer">BridgeDeck ↗</a>
+      <a class="top-link is-primary hide-sm" href="https://bridge.oozora.top/" target="_blank" rel="noreferrer">Hayato ↗</a>
       <button type="button" class="icon-btn" id="themeBtn" aria-label="切换深浅色主题" title="切换深浅色主题">◐</button>
     </header>
 

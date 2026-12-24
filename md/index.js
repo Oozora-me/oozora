@@ -183,6 +183,12 @@ function renderMarkdown(raw, path) {
     mermaidNodes.push(div);
   });
 
+  // 叫牌流程：```auction → 叫牌表
+  articleEl.querySelectorAll('pre > code.language-auction').forEach((code) => {
+    const pre = code.parentElement;
+    if (pre) pre.replaceWith(buildAuction(code.textContent || ''));
+  });
+
   decorateHeadings();
   buildToc();
   appendPager(path);
@@ -239,9 +245,19 @@ function appendPager(path) {
   if (!prev && !next) return;
   const nav = document.createElement('nav');
   nav.className = 'pager';
+  const arrow = (dir) =>
+    `<span class="pg-icon" aria-hidden="true">${dir === 'prev' ? '&larr;' : '&rarr;'}</span>`;
   nav.innerHTML = `
-    ${prev ? `<a href="#${escapeHtml(prev.path)}"><span>上一篇</span>${escapeHtml(prev.label)}</a>` : '<span></span>'}
-    ${next ? `<a href="#${escapeHtml(next.path)}"><span>下一篇</span>${escapeHtml(next.label)}</a>` : '<span></span>'}
+    ${
+      prev
+        ? `<a class="pg-prev" href="#${escapeHtml(prev.path)}">${arrow('prev')}<span class="pg-text"><span class="pg-dir">上一篇</span><span class="pg-title">${escapeHtml(prev.label)}</span></span></a>`
+        : '<span class="pg-prev"></span>'
+    }
+    ${
+      next
+        ? `<a class="pg-next" href="#${escapeHtml(next.path)}">${arrow('next')}<span class="pg-text"><span class="pg-dir">下一篇</span><span class="pg-title">${escapeHtml(next.label)}</span></span></a>`
+        : '<span class="pg-next"></span>'
+    }
   `;
   articleEl.appendChild(nav);
 }
@@ -249,8 +265,128 @@ function appendPager(path) {
 function appendCredit() {
   const div = document.createElement('div');
   div.className = 'foot-credit';
-  div.innerHTML = '笔记内容仅代表个人理解，欢迎交流指正 · <a href="../index.html">Oozora</a> · <a href="https://bridge.oozora.top/" target="_blank" rel="noreferrer">BridgeDeck</a>';
+  div.innerHTML = '笔记内容仅代表个人理解，欢迎交流指正 · <a href="../index.html">Oozora</a> · <a href="https://bridge.oozora.top/" target="_blank" rel="noreferrer">Hayato</a>';
   articleEl.appendChild(div);
+}
+
+/* ------------------------- 叫牌流程区块 ------------------------- */
+const AUCTION_SEATS = ['N', 'E', 'S', 'W'];
+const SUIT_GLYPH = { C: '♣', D: '♦', H: '♥', S: '♠', N: 'NT' };
+
+function rotateSeats(seats, dealer) {
+  const idx = seats.indexOf(dealer);
+  if (idx < 0) return seats.slice();
+  return seats.slice(idx).concat(seats.slice(0, idx));
+}
+
+/** 把 ```auction 代码块解析为叫牌表（4 列按发牌方位轮转） */
+function buildAuction(source) {
+  let dealer = 'N';
+  let seats = null;
+  const tokens = [];
+  for (const rawLine of String(source).split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const meta = line.match(/^(dealer|vul|vulnerable)\s*[:：]\s*(.+)$/i);
+    if (meta) {
+      if (/dealer/i.test(meta[1])) {
+        const d = meta[2].trim().toUpperCase().slice(0, 1);
+        if (AUCTION_SEATS.includes(d)) dealer = d;
+      }
+      continue;
+    }
+    const parts = line.split(/\s+/);
+    if (!seats && parts.length === 4 && parts.every((p) => /^[NESW]$/i.test(p))) {
+      seats = parts.map((p) => p.toUpperCase());
+      if (!/dealer\s*[:：]/i.test(String(source))) dealer = seats[0];
+      continue;
+    }
+    for (const part of parts) tokens.push(part);
+  }
+  if (!seats) seats = AUCTION_SEATS.slice();
+  const order = rotateSeats(seats, dealer);
+
+  const root = document.createElement('div');
+  root.className = 'auction';
+  root.setAttribute('role', 'table');
+  root.setAttribute('aria-label', `叫牌流程（发牌 ${dealer}）`);
+
+  const head = document.createElement('div');
+  head.className = 'auction-head';
+  order.forEach((seat) => {
+    const cell = document.createElement('div');
+    cell.className = `auction-seat${seat === dealer ? ' is-dealer' : ''}`;
+    cell.textContent = seat;
+    head.appendChild(cell);
+  });
+  root.appendChild(head);
+
+  const rows = [];
+  let row = null;
+  tokens.forEach((token, i) => {
+    if (i % 4 === 0) {
+      row = document.createElement('div');
+      row.className = 'auction-row';
+      rows.push(row);
+    }
+    const seat = order[i % 4];
+    const cell = document.createElement('div');
+    cell.className = `auction-cell${seat === 'E' || seat === 'W' ? ' is-ew' : ''}`;
+    cell.appendChild(renderBid(token));
+    row.appendChild(cell);
+  });
+  rows.forEach((r) => root.appendChild(r));
+
+  // 末尾未填满的一行补空格子，保持网格对齐
+  if (tokens.length && tokens.length % 4 !== 0) {
+    for (let i = tokens.length % 4; i < 4; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'auction-cell';
+      row.appendChild(cell);
+    }
+  }
+  return root;
+}
+
+function renderBid(token) {
+  const span = document.createElement('span');
+  const raw = String(token).trim();
+  const upper = raw.toUpperCase();
+  if (/^(P|PASS|-|—)$/.test(upper)) {
+    span.className = 'bid bid-pass';
+    span.textContent = 'Pass';
+    return span;
+  }
+  if (upper === 'X' || upper === 'DBL' || upper === 'D') {
+    span.className = 'bid bid-double';
+    span.textContent = 'X';
+    return span;
+  }
+  if (upper === 'XX' || upper === 'RDBL' || upper === 'RD') {
+    span.className = 'bid bid-double';
+    span.textContent = 'XX';
+    return span;
+  }
+  if (/^[?？]+$/.test(raw)) {
+    span.className = 'bid bid-unknown';
+    span.textContent = '?';
+    return span;
+  }
+  const m = upper.match(/^([1-7])(NT|[CDHS])$/);
+  if (m) {
+    const strain = m[2];
+    const isRed = strain === 'D' || strain === 'H';
+    span.className = `bid bid-contract${isRed ? ' is-red' : ''}`;
+    const level = document.createElement('span');
+    level.textContent = m[1];
+    const suit = document.createElement('span');
+    suit.textContent = SUIT_GLYPH[strain === 'NT' ? 'N' : strain];
+    span.append(level, suit);
+    return span;
+  }
+  span.className = 'bid bid-pass';
+  span.textContent = raw;
+  return span;
 }
 
 /* --------------------------- 加载与渲染 --------------------------- */

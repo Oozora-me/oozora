@@ -8,9 +8,10 @@
 
 ```
 .
-├── index.html          # 首页：个人介绍、项目卡片、家庭教师火焰环（#flame）
+├── index.html          # 首页：个人介绍、项目卡片、家庭教师大空六炎（#flame）
 ├── 404.html            # 自定义 404 页
 ├── favicon.svg         # 站点图标
+├── fonts/              # #flame 自托管字体子集（思源宋体 700 / 思源黑体 400，SIL OFL 1.1）
 ├── LICENSE
 └── md/                 # 桥牌笔记（单页应用，hash 路由）
     ├── index.html      # 笔记页外壳
@@ -54,7 +55,7 @@ COPYFILE_DISABLE=1 tar -czf - --exclude=.git --exclude=.DS_Store --exclude=tmp .
 
 ## 内容维护约定
 
-- **首页**：改 `index.html`。主题通过 `localStorage['oz-theme']` 在 `light` / `dark` 间切换，默认跟随系统；`#flame` 区块是「家庭教师」六火环绕金盘的彩蛋。
+- **首页**：改 `index.html`。主题通过 `localStorage['oz-theme']` 在 `light` / `dark` 间切换，默认跟随系统；`#flame` 区块是「家庭教师」大空橙色光场 + 六炎光晕的彩蛋，深浅两套 SVG 内嵌在首页并按 `data-theme` 切换，字库走 `fonts/` 下的本地 woff2 子集（无外部 CDN，仅包含该区块用到的字符；改文案若用到新字需重新子集化）。
 - **新增桥牌笔记**：
   1. 在 `md/bridge/`（或 `md/bridge/05_conventions/`）新建 `.md` 文件，用 Markdown 写，支持 `$...$` 公式（KaTeX）和 ` ```mermaid ` 图。
   2. 在 `md/config.js` 的 `DOC_GROUPS` 里登记 `{ path: 'bridge/xxx.md', label: 'xx · 标题' }`，`path` 相对 `md/` 目录，菜单顺序即数组顺序。
@@ -63,4 +64,4 @@ COPYFILE_DISABLE=1 tar -czf - --exclude=.git --exclude=.DS_Store --exclude=tmp .
 
 ## 许可
 
-见 [LICENSE](./LICENSE)。
+站点代码见 [LICENSE](./LICENSE)；`fonts/` 下的思源宋体 / 思源黑体子集遵循 SIL Open Font License 1.1，许可原文见 `fonts/OFL-serif.txt` 与 `fonts/OFL-sans.txt`。

@@ -61,6 +61,7 @@ COPYFILE_DISABLE=1 tar -czf - --exclude=.git --exclude=.DS_Store --exclude=tmp .
   2. 在 `md/config.js` 的 `DOC_GROUPS` 里登记 `{ path: 'bridge/xxx.md', label: 'xx · 标题' }`，`path` 相对 `md/` 目录，菜单顺序即数组顺序。
   3. 笔记页的地址形如 `md/index.html#bridge/00_Index.md`，可直接分享该链接。
 - **项目卡片**：首页的项目入口（Hayato、桥牌演示、桥牌笔记、GitHub）直接写在 `index.html` 里，改文案/链接搜 `hayato.oozora.top`、`./simple-bridge-presentation/` 和 `./md/index.html`。
+- **备案号**：`oozora.top` 全域页面（首页、`404.html`、桥牌笔记页脚 `md/index.js` 的 `appendCredit()`，以及 Hayato 页脚与 simple-bridge-presentation 工具栏）统一展示 `皖ICP备2025094591号-2` 并链接 `https://beian.miit.gov.cn/`；改备案信息时需同步这几处。
 
 ## 许可
 

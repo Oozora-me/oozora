@@ -78,6 +78,24 @@
             color: #0a0a14;
             box-shadow: 0 0 25px rgba(255,140,0,0.4);
         }
+        .beian {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 18px;
+            z-index: 2;
+            text-align: center;
+            font-size: 12px;
+            letter-spacing: 0.02em;
+        }
+        .beian a {
+            color: rgba(232, 224, 212, 0.45);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .beian a:hover {
+            color: #ff8c00;
+        }
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(20px); }
             to   { opacity: 1; transform: translateY(0); }
@@ -106,6 +124,7 @@
         <p class="quote">「即使迷失方向，大空之炎也会指引你回去」</p>
         <a href="/" class="back">← 返回首页</a>
     </div>
+    <div class="beian"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer" data-beian>皖ICP备2025094591号-2</a></div>
     <script>
         // 简单粒子效果
         const colors = ['#ff8c00', '#00bfff', '#ffd700', '#4169e1'];

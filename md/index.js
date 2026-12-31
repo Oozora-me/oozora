@@ -265,7 +265,7 @@ function appendPager(path) {
 function appendCredit() {
   const div = document.createElement('div');
   div.className = 'foot-credit';
-  div.innerHTML = '笔记内容仅代表个人理解，欢迎交流指正 · <a href="../index.html">Oozora</a> · <a href="https://hayato.oozora.top/" target="_blank" rel="noreferrer">Hayato</a>';
+  div.innerHTML = '笔记内容仅代表个人理解，欢迎交流指正 · <a href="../index.html">Oozora</a> · <a href="https://hayato.oozora.top/" target="_blank" rel="noreferrer">Hayato</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer" data-beian>皖ICP备2025094591号-2</a>';
   articleEl.appendChild(div);
 }
 
